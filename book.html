@@ -1,5 +1,11 @@
 <!doctype html><html data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@media(max-width:700px){.nav{display:none}}
-</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797649846";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head><body>
+.pickd{margin:22px 0 6px;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+.pickd>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:800;font-size:17px}
+.pickd>summary::-webkit-details-marker{display:none}
+.pickd>summary span{font-weight:500;font-size:13px;color:var(--mf);margin-left:6px}
+.pickd>.deck{padding:0 14px 16px;margin-top:0}
+
+</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797650760";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head><body>
 <title>The Shame Reset</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -136,7 +142,7 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
 .critic .no{padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--bad) 10%,transparent);text-decoration:line-through;text-decoration-color:var(--bad);font-size:14px}
 .critic .yes{padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--ok) 12%,transparent);font-weight:700;font-size:14px}
 
-.clock{width:170px;height:170px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--amber) 0 20%,var(--awk) 20% 30%,var(--day) 30% 50%,var(--spk) 50% 90%,var(--pink) 90% 100%);display:grid;place-items:center}
+.clock{width:170px;height:170px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--amber) 0 33%,var(--awk) 33% 50%,var(--day) 50% 83%,var(--pink) 83% 100%);display:grid;place-items:center}
 .clock b{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-size:22px;line-height:1.1}
 .clock b small{display:block;font-size:11px;color:var(--mf);font-weight:600}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:12px;font-size:12px}
@@ -425,7 +431,8 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
 </div>
 </div></section>
 
-<div class="deck" id="pick">
+<details class="pickd" id="pick"><summary>📇 Cue cards · the quick version <span>tap to open</span></summary>
+<div class="deck">
  <div class="dk-h">📇 Cue cards · the quick version <small>Find your feeling. Say the cues, like lifting cues. Every cue below my script comes from a real researcher, therapist, or talk, named under it. <b>Why cues work:</b> across 32 studies, short self-talk cues helped athletes perform better (Hatzigeorgiadis 2011).</small></div>
  <div class="dk-g">⭐ MY SCRIPT · SAY THIS FIRST</div>
 <div class="cc" id="my-script" style="--c:var(--spk);grid-column:1/-1">
@@ -516,6 +523,7 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
   <a class="cc-go" href="#daily">Open the full chapter →</a>
 </div>
 </div>
+</details>
 
 
 
@@ -972,9 +980,9 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
 <div class="split" style="--c:var(--pink)">
  <div class="txt"><ul>
   <li><b>1 chat a day, 7 days.</b> Class, roommate, checkout line.</li>
-  <li><b>Before:</b> write your fear + a guess. <i>"70% they'll think I'm dumb if I pause."</i></li>
+  <li><b>Before:</b> name your fear + a guess. <i>"70% they'll think I'm dumb if I pause."</i></li>
   <li><b>During:</b> no rehearsing over 30 seconds · drop one hiding habit · say one unpolished line ("I'm not sure," "I forget the name").</li>
-  <li><b>After, 2 lines:</b> what I feared · what really happened.</li>
+  <li><b>After, check:</b> what I feared · what really happened.</li>
   <li>🎯 <b>The goal is not to feel calm.</b> You'll feel nervous during the chat, and that's OK. <b>The goal is to check your guess:</b> did the bad thing you feared really happen? Each time it doesn't, your brain learns, and the fear gets smaller over the next tries (Craske 2014).</li>
  </ul></div>
  <div class="viz"><div class="vlab">✅ Tap a day when you did it</div>
@@ -1298,20 +1306,12 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
  </div>
 </div>
 
-<div class="part"><span class="tag">4</span><h2>🧾 Collect real proof · a "smart log"</h2></div>
-<div class="split" style="--c:var(--brain)">
- <div class="txt"><ul>
-  <li><b>The belief only collects proof one way.</b> So you have to collect the other side on purpose.</li>
-  <li><b>Each night, write one line:</b> something you figured out, learned, fixed, or explained. Tiny counts.</li>
-  <li><b>Look back after a week.</b> The "stupid" voice can't argue with a list.</li>
+<div class="part"><span class="tag">4</span><h2>🧾 Notice the other side</h2></div>
+<div class="txt" style="--c:var(--brain)"><ul>
+  <li><b>The belief only collects proof one way.</b> So notice the other side on purpose.</li>
+  <li><b>Each night, think of one thing</b> you figured out, learned, fixed, or explained. Tiny counts.</li>
   <li><b>Dr. Patricia Quinn:</b> <i>"You are good enough, whether or not you have achieved anything."</i> (ADDitude)</li>
-  <li><b>Tap a day below</b> each night you wrote one line.</li>
  </ul></div>
- <div class="viz"><div class="vlab">✅ Tap a night you wrote one "smart" line</div>
-  <div class="days br2" id="gdays"></div>
-  <div class="cap" id="gdaysum">0 of 7 · saved on this device</div>
- </div>
-</div>
 
 
 
@@ -2103,21 +2103,20 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
 
 <div class="grp book-part" id="grp-practice"><span class="pk">Part 6</span><span class="pe">🧘</span><b>Good days</b><small>build the habit</small></div>
 <details class="sec" id="daily" style="--c:var(--day)">
-<summary><div class="sh"><span class="si">🧘</span><div class="st"><span class="chap">Chapter 13</span><b>5 minutes a day, on good days</b><small>Practice on good days, so the tools work on bad ones.</small><div class="toc"><span>Inside:</span> 5 steps, 5 minutes</div></div><span class="chev" aria-hidden="true">▾</span></div></summary>
-<div class="sb"><div class="part"><span class="tag">1</span><h2>5 steps, 5 minutes</h2></div>
+<summary><div class="sh"><span class="si">🧘</span><div class="st"><span class="chap">Chapter 13</span><b>5 minutes a day, on good days</b><small>Practice on good days, so the tools work on bad ones.</small><div class="toc"><span>Inside:</span> 4 steps, 3 minutes</div></div><span class="chev" aria-hidden="true">▾</span></div></summary>
+<div class="sb"><div class="part"><span class="tag">1</span><h2>4 steps, 3 minutes</h2></div>
 <div class="split" style="--c:var(--day)">
  <div class="txt"><ul>
   <li><b>🫁 Breathe, 1 min.</b> In 4, out 6. Hand on chest.</li>
   <li><b>🏷️ Name it, 30 sec.</b> "I'm having the thought that I'm bad." Don't argue with it.</li>
   <li><b>💛 Kind words, 1 min.</b> Picture a friend or coach saying: "This is hard. You're not alone. Be kind to yourself."</li>
-  <li><b>✍️ Three lines, 2 min.</b> What happened · what I'd tell a friend · one next step. Then rip it up.</li>
   <li><b>👣 One small step, 30 sec.</b> Faith, family, Sydney, school: do one thing even if the feeling stays.</li>
   <li>☁️ You're the sky; shame and nerves are the weather. Waves coming back is normal. Missing a day resets nothing.</li>
   <li>Timer + week tracker: your <a href="reset.html"><b>Five Minute Reset</b></a>.</li>
  </ul></div>
- <div class="viz"><div class="vlab">Your 5 minutes</div>
-  <div class="clock"><b>5<small>minutes</small></b></div>
-  <div class="legend"><span style="--k:var(--amber)">Breathe · 1 min</span><span style="--k:var(--awk)">Name it · 30 s</span><span style="--k:var(--day)">Kind words · 1 min</span><span style="--k:var(--spk)">Three lines · 2 min</span><span style="--k:var(--pink)">One step · 30 s</span></div>
+ <div class="viz"><div class="vlab">Your 3 minutes</div>
+  <div class="clock"><b>3<small>minutes</small></b></div>
+  <div class="legend"><span style="--k:var(--amber)">Breathe · 1 min</span><span style="--k:var(--awk)">Name it · 30 s</span><span style="--k:var(--day)">Kind words · 1 min</span><span style="--k:var(--pink)">One step · 30 s</span></div>
  </div>
 </div>
 <nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#work" style="--c:var(--work)"><small>← Ch 12</small>💼 Scared of messing up at work</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><a class="pg nx" href="#science" style="--c:#475569"><small>Appendix →</small>🔬 How sure is all this?</a></nav>
@@ -2294,12 +2293,12 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
   function mset(i,v){try{localStorage.setItem(mk(i),v?'1':'0')}catch(e){}}
   function mdraw(){mw.innerHTML='';var c=0;for(var i=1;i<=7;i++){(function(i){var b=document.createElement('button');b.type='button';var on=mg(i);if(on)c++;b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label','Got up and moved on morning '+i);b.textContent=on?'✓':i;b.addEventListener('click',function(){mset(i,!mg(i));mdraw()});mw.appendChild(b)})(i)}ms.textContent=c+' of 7'+(c>0?' · '+c+' good morning'+(c>1?'s':'')+' ☀️':'')+' · saved on this device'}
   mdraw();
-  var gw=document.getElementById('gdays'),gs=document.getElementById('gdaysum');
+  var gw=document.getElementById('gdays'),gs=document.getElementById('gdaysum');if(gw){
   function gk(i){return 'sr-smart-d'+i}
   function gg(i){try{return localStorage.getItem(gk(i))==='1'}catch(e){return false}}
   function gset(i,v){try{localStorage.setItem(gk(i),v?'1':'0')}catch(e){}}
   function gdraw(){gw.innerHTML='';var c=0;for(var i=1;i<=7;i++){(function(i){var b=document.createElement('button');b.type='button';var on=gg(i);if(on)c++;b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label','Wrote a smart line on night '+i);b.textContent=on?'✓':i;b.addEventListener('click',function(){gset(i,!gg(i));gdraw()});gw.appendChild(b)})(i)}gs.textContent=c+' of 7'+(c>0?' · '+c+' line'+(c>1?'s':'')+' of proof 🧠':'')+' · saved on this device'}
-  gdraw();
+  gdraw();}
   var pw=document.getElementById('dpdays'),ps=document.getElementById('dpdaysum');
   function pk(i){return 'sr-dep-d'+i}
   function pg(i){try{return localStorage.getItem(pk(i))==='1'}catch(e){return false}}
