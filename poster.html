@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-/* The Poster tab as a real app screen (12/18/26). Same tokens, font, top bar and tab bar as index.html.
-   One part at a time (segmented control), cards in an inset-grouped style, sources as small grey lines.
+/* The Poster tab as an app screen (12/18/26). Same tokens, font, top bar and tab bar as index.html.
+   Minimal boxes on purpose (Jacob: "combine boxes, keep it to an absolute minimum"):
+   1 top card, 1 card per part (topics flow in columns inside it), 1 list at the bottom. No boxes inside boxes.
    The printable 24x36 wall poster lives in poster-print.html. */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf4ec,#0d151c);--ink:light-dark(#1d2a30,#eef2f1);--mute:light-dark(#5b6a70,#9fb0b5);
@@ -18,11 +19,10 @@
 --sun:light-dark(#f08a5d,#f4ead2);--glow:light-dark(#ffd9b8,#c9d6e0);
 --tab:light-dark(rgba(251,244,236,.88),rgba(13,21,28,.88));
 --good:light-dark(#2f8a57,#6fd39a);--bad:light-dark(#c4412f,#ff8a7a);--warn:light-dark(#a86b00,#f2c46b);
---p1:light-dark(#d4553a,#f39276);--p2:light-dark(#3268d6,#8db4ff);--p3:light-dark(#18877c,#5fd0c2);--p4:light-dark(#b8397a,#f08cc0);--p5:light-dark(#6a4fd0,#b4a2ff)}
+--p1:light-dark(#d4553a,#f39276);--p2:light-dark(#3268d6,#8db4ff);--p3:light-dark(#18877c,#5fd0c2);--p4:light-dark(#b8397a,#f08cc0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{scroll-padding-top:120px}
 /* section ids are sec1..4 on purpose: the URL keeps #part1..4, and a matching id would make the page jump on load */
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -46,130 +46,90 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 }
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
 
-/* large title */
-.title{padding:clamp(24px,4vw,40px) 0 18px}
-.eyebrow{font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 4px}
+/* title */
+.title{padding:clamp(24px,4vw,40px) 0 16px}
 h1{font-size:clamp(34px,5.4vw,52px);line-height:1.02;letter-spacing:-.025em;margin:0;font-weight:700}
-.lede{color:var(--mute);margin:10px 0 0;max-width:60ch;font-size:17px}
+.lede{color:var(--mute);margin:8px 0 0;max-width:60ch;font-size:17px}
 
-/* the two top cards */
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media(max-width:760px){.lead{grid-template-columns:1fr}}
-.fix{border-radius:24px;padding:22px 24px;background:var(--acc);color:var(--acc-ink);display:flex;flex-direction:column;justify-content:center;gap:4px}
-.fix small{font-size:14px;font-weight:600;opacity:.85}
-.fix b{font-size:clamp(24px,3vw,30px);line-height:1.12;letter-spacing:-.015em}
-.first{border-radius:24px;padding:20px 22px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center}
-.sun{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 38%,var(--glow),var(--sun) 66%);box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 16%,transparent),0 0 34px color-mix(in srgb,var(--sun) 40%,transparent)}
-.first b{display:block;font-size:19px}
-.first p{margin:2px 0 10px;color:var(--mute);font-size:15px}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none}
+/* the one card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.6vw,28px)}
+.first{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center}
+.sun{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 38%,var(--glow),var(--sun) 66%);box-shadow:0 0 0 7px color-mix(in srgb,var(--sun) 16%,transparent)}
+.first b{display:block;font-size:19px;line-height:1.25}
+.first b span{color:var(--acc)}
+.first p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.first{grid-template-columns:48px 1fr}.sun{width:48px;height:48px}.first .pill{grid-column:1/-1;justify-self:start}}
 
 /* segmented control */
-.segbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 55px);z-index:9;background:var(--bg);padding:16px 0 12px;margin-top:10px}
+.segbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 55px);z-index:9;background:var(--bg);padding:18px 0 12px}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--ink) 9%,var(--bg));max-width:720px}
 .seg button{border:0;background:none;border-radius:11px;min-height:44px;padding:6px 8px;font-weight:600;font-size:15px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
 .seg button i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .seg button[aria-selected=true]{background:color-mix(in srgb,var(--ink) 14%,var(--card));color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.12)}
-@media(max-width:520px){.seg button{font-size:13.5px;gap:6px;padding:6px 4px}.seg button i{display:none}}
+@media(max-width:520px){.seg button{font-size:13.5px;padding:6px 4px}.seg button i{display:none}}
 
-/* a part */
+/* a part = one card, topics flow in columns */
 .part{display:none}
 .part.on{display:block;animation:in .25s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;margin:10px 0 16px}
-.ph small{display:block;font-size:13.5px;font-weight:600;color:var(--mute)}
-.ph h2{font-size:clamp(26px,3.6vw,34px);line-height:1.08;letter-spacing:-.02em;margin:2px 0 0}
-.spot{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;background:color-mix(in srgb,var(--c) 16%,var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));font-size:14.5px}
-.spot b{color:var(--c)}
+.ph{margin:6px 0 14px}
+.ph h2{font-size:clamp(26px,3.6vw,34px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.ph p{margin:4px 0 0;color:var(--mute)}
+.ph p b{color:var(--c);font-weight:600}
+.cols{columns:2 400px;column-gap:clamp(28px,4vw,52px)}
+.topic{break-inside:avoid;padding:0 0 26px}
+.topic h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.topic h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px 22px}
-.card.wide{grid-column:1/-1}
-.ch{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.ch .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
-.ch h3{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em}
-
-/* tip lists: one idea per row, source on its own quiet line */
-.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tips li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.tips li:first-child{border-top:0;padding-top:2px}
-.tips .k{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;background:var(--c);color:var(--bg);margin-top:1px}
-.tips .d{width:8px;height:8px;border-radius:50%;background:var(--c);margin:9px 0 0 8px}
-.tips .y,.tips .x{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
-.tips .y{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}
-.tips .x{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
-.tips svg{width:14px;height:14px}
+/* rows */
+.tips{list-style:none;margin:0;padding:0}
+.tips li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:5px 0}
+.tips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);margin:9px 0 0 7px}
+ol.tips{counter-reset:n}
+ol.tips li::before{counter-increment:n;content:counter(n);width:22px;height:22px;margin:1px 0 0;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--c);color:var(--bg)}
+.tips li.y::before{content:"✓";width:22px;height:22px;margin:1px 0 0;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:none;color:var(--good)}
+.tips li.x::before{content:"✕";width:22px;height:22px;margin:1px 0 0;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:none;color:var(--bad)}
+.tips li.cut{color:var(--bad)}
 .tips b{font-weight:600}
 .tips q{font-style:italic;quotes:"\201C" "\201D"}
-.src{display:block;font-size:13px;color:var(--mute);margin-top:1px}
-.note{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,var(--card));font-size:15px;color:var(--mute)}
-.note b{color:var(--ink);font-weight:600}
-
-/* pictures, rebuilt as native pieces */
-.fig{margin-top:14px;border-radius:16px;padding:14px;background:color-mix(in srgb,var(--c) 9%,var(--bg))}
-.fl{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{border-radius:14px;padding:12px;background:var(--card);border:1.5px solid var(--line);text-align:center}
-.opt b{display:block;font-size:16.5px}
-.opt span{color:var(--mute);font-size:14px}
-.opt.no{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}.opt.no b{color:var(--bad)}
-.opt.yes{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}.opt.yes b{color:var(--good)}
-.root{text-align:center;font-weight:700;font-size:17px;margin:0 0 10px}
-.quote{margin:14px 0 0;padding:4px 0 4px 16px;border-left:4px solid var(--c);font-size:19px;line-height:1.38;font-weight:600}
-.quote cite{display:block;font-style:normal;font-size:13.5px;font-weight:400;color:var(--mute);margin-top:6px}
-.loop{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.loop li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px}
-.loop li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);flex:none}
-.loop li.cut{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
-.loop li.cut em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:700;color:var(--bad)}
-.alert{margin-top:10px;border-radius:12px;padding:10px 12px;border:1px dashed var(--warn);color:var(--ink);font-size:14.5px}
-.alert b{color:var(--warn)}
-.bars{display:flex;flex-direction:column;gap:10px}
-.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:14.5px}
-.bar i{display:block;height:12px;border-radius:99px;background:var(--c)}
+.src{color:var(--mute);font-size:13px}
+.src::before{content:" · "}
+.aside{margin:8px 0 0 32px;color:var(--mute);font-size:15px}
+.aside .src::before{content:" — "}
+.lab{margin:12px 0 2px 32px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.vs{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0 32px;font-size:15px}
+.vs .no{color:var(--bad)}.vs .yes{color:var(--good)}
+.vs b{font-weight:600}
+.quote{margin:12px 0 0 32px;padding-left:14px;border-left:3px solid var(--c);font-size:17px;line-height:1.4;font-weight:600}
+.quote cite{display:block;font-style:normal;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
+.bar{display:grid;grid-template-columns:118px 1fr 40px;gap:10px;align-items:center;font-size:14.5px;margin:6px 0 0 32px}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--c)}
 .bar i.lo{opacity:.45}
 .bar b{text-align:right;font-weight:700}
-.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;display:grid;grid-template-columns:22px 1fr;gap:10px}
-.list li>i{font-style:normal;font-weight:700;color:var(--c)}
-.list li b{font-weight:600}
-.fears{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.fear{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--c) 9%,var(--bg))}
-.fear b{display:block;font-size:17px;line-height:1.3}
-.fear .say{display:block;margin:8px 0 6px;font-weight:600;color:var(--c)}
-.fear p{margin:0;font-size:14.5px;color:var(--mute)}
-.ladder{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:5px}
-.ladder li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;font-size:14.5px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--c) calc(6% + var(--s)*2.2%),var(--card))}
-.ladder li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--c);color:var(--bg)}
-.ends{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mute);margin-top:6px}
-.go3{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--c);color:var(--bg);font-weight:700;text-decoration:none}
+.warnl{margin:10px 0 0 32px;font-size:14.5px;color:var(--warn)}
+.say{color:var(--c);font-weight:600}
+a.go{display:inline-flex;margin:10px 0 0 32px;font-weight:700;color:var(--c);text-decoration:none;min-height:44px;align-items:center}
+.next{display:flex;justify-content:flex-end;margin-top:4px}
+.next button{border:0;background:none;color:var(--mute);font-weight:600;min-height:44px;padding:0 4px}
+.next button b{color:var(--c);font-weight:600}
 
-/* next part */
-.next{display:flex;justify-content:flex-end;margin-top:16px}
-.next button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:48px;padding:0 20px;font-weight:600;display:inline-flex;align-items:center;gap:10px}
-.next button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-
-/* bottom: grouped rows like Settings */
-.more{margin-top:clamp(34px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px 28px}
-.gl{font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 8px 6px}
-.rows{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
-.rows>a,.rows>details>summary{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:13px 16px;min-height:56px;text-decoration:none;font-weight:600;font-size:16px;cursor:pointer;list-style:none}
+/* bottom: one grouped list */
+.rows{margin-top:clamp(28px,4vw,44px);border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.rows>a,.rows>details>summary{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 18px;min-height:56px;text-decoration:none;font-weight:600;cursor:pointer;list-style:none}
 .rows>details>summary::-webkit-details-marker{display:none}
 .rows>*+*{border-top:1px solid var(--line)}
 .rows a:hover,.rows summary:hover{background:color-mix(in srgb,var(--acc) 7%,var(--card))}
-.ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:var(--c)}
-.ic svg{width:17px;height:17px}
 .rows .sub{color:var(--mute);font-weight:400;font-size:14px}
 .chev{color:var(--mute);font-size:20px;line-height:1;transition:transform .2s}
 details[open] .chev{transform:rotate(90deg)}
-.dd{padding:2px 16px 16px 58px;color:var(--mute);font-size:14.5px;line-height:1.6}
+.dd{padding:0 18px 16px;color:var(--mute);font-size:14.5px;line-height:1.6}
 .dd b{color:var(--ink);font-weight:600}
-.truths{display:flex;flex-wrap:wrap;gap:8px}
-.truths span{border-radius:999px;padding:9px 14px;background:var(--card);border:1px solid var(--line);font-size:15px}
-.truths span b{color:var(--acc)}
+.truths{margin:18px 0 0;text-align:center;color:var(--mute);font-size:15px}
+.truths b{color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797654615";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797654835";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 
 <header class="top">
@@ -179,18 +139,15 @@ details[open] .chev{transform:rotate(90deg)}
 <main class="wrap">
 
 <div class="title">
- <p class="eyebrow">Cheat sheet for hard feelings</p>
  <h1>The Shame Reset</h1>
  <p class="lede">For old memories, feeling watched, speaking up, and feeling like you have to perform.</p>
 </div>
 
-<div class="lead">
- <div class="fix"><small>One fix for all of it</small><b>Get the spotlight off you.</b></div>
- <div class="first">
-  <div class="sun" aria-hidden="true"></div>
-  <div><b>Do this first</b><p>Hand on your chest. Two sniffs in through your nose, one long breath out. Three times.</p>
-  <a class="pill" href="index.html#breathe">Breathe with the sun</a></div>
- </div>
+<div class="card first">
+ <div class="sun" aria-hidden="true"></div>
+ <div><b>One fix for all of it: <span>get the spotlight off you.</span></b>
+ <p>First: hand on your chest. Two sniffs in, one long breath out. Three times.</p></div>
+ <a class="pill" href="index.html#breathe">Breathe</a>
 </div>
 
 <div class="segbar">
@@ -204,281 +161,238 @@ details[open] .chev{transform:rotate(90deg)}
 
 <!-- PART 1 -->
 <section class="part" id="sec1" role="tabpanel" aria-labelledby="tab1" style="--c:var(--p1)">
- <div class="ph"><div><small>Part 1 of 4</small><h2>Shame &amp; old memories</h2></div><span class="spot">Spotlight onto <b>what you can fix, and today</b></span></div>
- <div class="cards">
+ <div class="ph"><h2>Shame &amp; old memories</h2><p>Spotlight onto <b>what you can fix, and today.</b></p></div>
+ <div class="card"><div class="cols">
 
-  <article class="card">
-   <div class="ch"><span class="n">1</span><h3>A shame memory hits</h3></div>
+  <div class="topic">
+   <h3><i>1</i>A shame memory hits</h3>
    <ol class="tips">
-    <li><span class="k">1</span><div><b>Name it.</b> <q>This is shame.</q></div></li>
-    <li><span class="k">2</span><div><b>Body.</b> Hand on chest, 3 slow sighs.<span class="src">Dreisoerner 2021 · Balban 2023</span></div></li>
-    <li><span class="k">3</span><div><b>Be kind.</b> <q>This hurts. Everyone messes up.</q></div></li>
-    <li><span class="k">4</span><div><b>Say the fact.</b> <q>I did X. I already fixed it.</q></div></li>
-    <li><span class="k">5</span><div><b>Go.</b> Back to one small task.</div></li>
+    <li><div><b>Name it.</b> <q>This is shame.</q></div></li>
+    <li><div><b>Body.</b> Hand on chest, 3 slow sighs.<span class="src">Dreisoerner 2021, Balban 2023</span></div></li>
+    <li><div><b>Be kind.</b> <q>This hurts. Everyone messes up.</q></div></li>
+    <li><div><b>Say the fact.</b> <q>I did X. I already fixed it.</q></div></li>
+    <li><div><b>Go.</b> Back to one small task.</div></li>
    </ol>
-   <div class="fig"><p class="root">"I did X." Which one do you hear?</p>
-    <div class="two"><div class="opt no"><b>"I am bad"</b><span>hide · freeze</span></div><div class="opt yes"><b>"I did bad"</b><span>fix · change</span></div></div></div>
-   <p class="note">Guilt helps people change. Shame makes them hide.<span class="src">Tangney 2014</span></p>
-  </article>
+   <div class="vs"><span class="no">✕ <b>"I am bad"</b> hides and freezes</span><span class="yes">✓ <b>"I did bad"</b> fixes and changes</span></div>
+   <p class="aside">Guilt helps people change. Shame makes them hide.<span class="src">Tangney 2014</span></p>
+  </div>
 
-  <article class="card">
-   <div class="ch"><span class="n">2</span><h3>What the Church says</h3></div>
+  <div class="topic">
+   <h3><i>2</i>What the Church says</h3>
    <ul class="tips">
-    <li><span class="d"></span><div><b>Uchtdorf:</b> remembering a sin doesn't mean it's not forgiven. <q>Satan is a liar.</q></div></li>
-    <li><span class="d"></span><div><b>Packer:</b> <q>Often the most difficult part of repentance is to forgive yourself.</q></div></li>
-    <li><span class="d"></span><div><b>Wilcox:</b> <q>We are not earning heaven. We are learning heaven.</q></div></li>
-    <li><span class="d"></span><div><b>D&amp;C 58:42:</b> <q>I, the Lord, remember them no more.</q></div></li>
+    <li><div><b>Uchtdorf:</b> remembering a sin doesn't mean it's not forgiven. <q>Satan is a liar.</q></div></li>
+    <li><div><b>Packer:</b> <q>Often the most difficult part of repentance is to forgive yourself.</q></div></li>
+    <li><div><b>Wilcox:</b> <q>We are not earning heaven. We are learning heaven.</q></div></li>
+    <li><div><b>D&amp;C 58:42:</b> <q>I, the Lord, remember them no more.</q></div></li>
    </ul>
-   <blockquote class="quote">"Shame doesn't tell us we made a mistake; it tells us we are our mistakes."<cite>Sister Tamara W. Runia · April 2025</cite></blockquote>
-  </article>
+   <blockquote class="quote">"Shame doesn't tell us we made a mistake; it tells us we are our mistakes."<cite>Sister Tamara W. Runia, April 2025</cite></blockquote>
+  </div>
 
-  <article class="card" style="--c:var(--p5)">
-   <div class="ch"><span class="n">3</span><h3>Why old memories flood in</h3></div>
+  <div class="topic">
+   <h3><i>3</i>Why old memories flood in</h3>
    <ul class="tips">
-    <li><span class="d"></span><div><b>It's normal.</b> Memories pop up on their own 3–5 times a day.<span class="src">Berntsen</span></div></li>
-    <li><span class="d"></span><div><b>Mood match.</b> Stressed, tired, or down? Your brain pulls up bad memories that match.<span class="src">Bower 1981</span></div></li>
-    <li><span class="d"></span><div><b>The trap.</b> Replaying, checking, or confessing again feels like fixing. It feeds the loop.<span class="src">IOCDF</span></div></li>
+    <li><div><b>It's normal.</b> Memories pop up on their own 3–5 times a day.<span class="src">Berntsen</span></div></li>
+    <li><div><b>Mood match.</b> Stressed, tired, or down? Your brain pulls up bad memories that match.<span class="src">Bower 1981</span></div></li>
+    <li><div><b>The trap.</b> Replaying, checking, or confessing again feels like fixing. It feeds the loop.<span class="src">IOCDF</span></div></li>
    </ul>
-   <div class="fig"><p class="fl">The loop</p>
-    <ol class="loop">
-     <li><i>1</i>A memory pops up</li>
-     <li><i>2</i>Shame spikes in your chest</li>
-     <li class="cut"><i>3</i>Replay · check · confess again<em>Cut it here</em></li>
-     <li><i>4</i>Short relief, then it comes back</li>
-    </ol></div>
-   <p class="note">"God did not promise that we would not remember our sins."<span class="src">Uchtdorf 2007</span></p>
-  </article>
-
-  <article class="card" style="--c:var(--p5)">
-   <div class="ch"><span class="n">4</span><h3>The 12-step way: clear it once</h3></div>
+   <p class="lab">The loop</p>
    <ol class="tips">
-    <li><span class="k">1</span><div><b>Write it</b> (Step 4). Each memory once: my part and my strengths.</div></li>
-    <li><span class="k">2</span><div><b>Say it</b> (Step 5) to one safe person.</div></li>
-    <li><span class="k">3</span><div><b>Make it right</b> (Steps 8–9), if it won't hurt them.</div></li>
-    <li><span class="k">4</span><div><b>Daily check</b> (Step 10). Own new wrongs fast.</div></li>
-    <li><span class="k">5</span><div><b>Done means done.</b> <q>Do not confuse step 5 with an obsessive desire to dwell on negative things.</q><span class="src">Addiction Recovery Program 2023</span></div></li>
+    <li><div>A memory pops up</div></li>
+    <li><div>Shame spikes in your chest</div></li>
+    <li class="cut"><div><b>Replay, check, confess again. Cut it here.</b></div></li>
+    <li><div>Short relief, then it comes back</div></li>
    </ol>
-   <div class="fig"><p class="fl">An old memory pops up. Ask:</p>
-    <div class="two"><div class="opt" style="border-color:color-mix(in srgb,var(--warn) 60%,var(--line))"><b style="color:var(--warn)">Still to fix?</b><span>Write · tell · fix. Once.</span></div><div class="opt yes"><b>Already handled?</b><span>"That's handled." Back to today.</span></div></div>
-    <div class="alert"><b>Same memory all day,</b> plus an urge to confess again? It could be Real-Event OCD. It's treatable, and BYU CAPS is free.</div></div>
-  </article>
+   <p class="aside">"God did not promise that we would not remember our sins."<span class="src">Uchtdorf 2007</span></p>
+  </div>
 
- </div>
- <div class="next"><button type="button" data-go="2" style="--c:var(--p2)"><i></i>Next: Feeling watched →</button></div>
+  <div class="topic">
+   <h3><i>4</i>The 12-step way: clear it once</h3>
+   <ol class="tips">
+    <li><div><b>Write it</b> (Step 4). Each memory once: my part and my strengths.</div></li>
+    <li><div><b>Say it</b> (Step 5) to one safe person.</div></li>
+    <li><div><b>Make it right</b> (Steps 8–9), if it won't hurt them.</div></li>
+    <li><div><b>Daily check</b> (Step 10). Own new wrongs fast.</div></li>
+    <li><div><b>Done means done.</b> <q>Do not confuse step 5 with an obsessive desire to dwell on negative things.</q><span class="src">ARP 2023</span></div></li>
+   </ol>
+   <div class="vs"><span style="color:var(--warn)"><b>Still to fix?</b> Write, tell, fix. Once.</span><span class="yes"><b>Already handled?</b> "That's handled." Back to today.</span></div>
+   <p class="warnl">Same memory all day, plus an urge to confess again? It could be Real-Event OCD. It's treatable, and BYU CAPS is free.</p>
+  </div>
+
+ </div></div>
+ <div class="next"><button type="button" data-go="2">Next: <b>Feeling watched →</b></button></div>
 </section>
 
 <!-- PART 2 -->
 <section class="part" id="sec2" role="tabpanel" aria-labelledby="tab2" style="--c:var(--p2)">
- <div class="ph"><div><small>Part 2 of 4</small><h2>Feeling watched</h2></div><span class="spot">Spotlight onto <b>the other person</b></span></div>
- <div class="cards">
+ <div class="ph"><h2>Feeling watched</h2><p>Spotlight onto <b>the other person.</b></p></div>
+ <div class="card"><div class="cols">
 
-  <article class="card">
-   <div class="ch"><span class="n">5</span><h3>Brain tricks that lie to you</h3></div>
+  <div class="topic">
+   <h3><i>5</i>Brain tricks that lie to you</h3>
    <ul class="tips">
-    <li><span class="d"></span><div><b>Spotlight effect.</b> People notice you about <b>half</b> as much as you think.<span class="src">Gilovich 2000</span></div></li>
-    <li><span class="d"></span><div><b>Nerves barely show.</b> You look calmer than you feel.<span class="src">Savitsky 2003</span></div></li>
-    <li><span class="d"></span><div><b>Liking gap.</b> After a chat, they liked you <b>more</b> than you think. Even months later.<span class="src">Boothby 2018</span></div></li>
-    <li><span class="d"></span><div><b>Blushing</b> makes you look more trustworthy.<span class="src">Dijk 2011</span></div></li>
+    <li><div><b>Spotlight effect.</b> People notice you about <b>half</b> as much as you think.<span class="src">Gilovich 2000</span></div></li>
+    <li><div><b>Nerves barely show.</b> You look calmer than you feel.<span class="src">Savitsky 2003</span></div></li>
+    <li><div><b>Liking gap.</b> After a chat, they liked you <b>more</b> than you think. Even months later.<span class="src">Boothby 2018</span></div></li>
+    <li><div><b>Blushing</b> makes you look more trustworthy.<span class="src">Dijk 2011</span></div></li>
    </ul>
-   <div class="fig"><p class="fl">The embarrassing-shirt study</p>
-    <div class="bars">
-     <div class="bar"><span>They guessed</span><i style="width:100%"></i><b>50%</b></div>
-     <div class="bar"><span>Really noticed</span><i class="lo" style="width:46%"></i><b>23%</b></div>
-    </div></div>
-  </article>
+   <p class="lab">The embarrassing-shirt study</p>
+   <div class="bar"><span>They guessed</span><i style="width:100%"></i><b>50%</b></div>
+   <div class="bar"><span>Really noticed</span><i class="lo" style="width:46%"></i><b>23%</b></div>
+  </div>
 
-  <article class="card">
-   <div class="ch"><span class="n">6</span><h3>In a conversation</h3></div>
+  <div class="topic">
+   <h3><i>6</i>In a conversation</h3>
    <ul class="tips">
-    <li><span class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Do"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div>Listen for <b>one detail</b>.</div></li>
-    <li><span class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Do"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div>Ask a <b>follow-up</b>. People who do get liked more.<span class="src">Huang 2017</span></div></li>
-    <li><span class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Do"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div>Share a little, then hand it back.</div></li>
-    <li><span class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Do"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div>Let a pause sit.</div></li>
-    <li><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-label="Don't"><path d="M7 7l10 10M17 7L7 17"/></svg></span><div>Watching your own face and hands.<span class="src">Clark &amp; Wells 1995</span></div></li>
-    <li><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-label="Don't"><path d="M7 7l10 10M17 7L7 17"/></svg></span><div>Rehearsing your next line.<span class="src">Wells 1995</span></div></li>
+    <li class="y"><div>Listen for <b>one detail</b>.</div></li>
+    <li class="y"><div>Ask a <b>follow-up</b>. People who do get liked more.<span class="src">Huang 2017</span></div></li>
+    <li class="y"><div>Share a little, then hand it back.</div></li>
+    <li class="y"><div>Let a pause sit.</div></li>
+    <li class="x"><div>Watching your own face and hands.<span class="src">Clark &amp; Wells 1995</span></div></li>
+    <li class="x"><div>Rehearsing your next line.<span class="src">Wells 1995</span></div></li>
    </ul>
-   <div class="fig"><p class="fl">Where's your flashlight?</p>
-    <div class="two"><div class="opt no"><b>On you</b><span>stiff · blank</span></div><div class="opt yes"><b>On them</b><span>natural · liked</span></div></div></div>
-  </article>
+   <div class="vs"><span class="no"><b>Flashlight on you:</b> stiff, blank</span><span class="yes"><b>On them:</b> natural, liked</span></div>
+  </div>
 
-  <article class="card">
-   <div class="ch"><span class="n">7</span><h3>A cringe memory hits</h3></div>
+  <div class="topic">
+   <h3><i>7</i>A cringe memory hits</h3>
    <ul class="tips">
-    <li><span class="d"></span><div><b>Don't finish the replay.</b> Replaying makes memories harsher.<span class="src">Dannahy 2007</span></div></li>
-    <li><span class="d"></span><div><b>Use your own name.</b> It calms you down.<span class="src">Kross 2014</span></div></li>
-    <li><span class="d"></span><div><b>Plain details</b> (where, who, what) beat "why me?"<span class="src">Watkins 2012</span></div></li>
-    <li><span class="d"></span><div><b>Friend test.</b> Would you care if they did it?</div></li>
-    <li><span class="d"></span><div><b>Be kind to yourself.</b> Own it without drowning.<span class="src">Leary 2007</span></div></li>
+    <li><div><b>Don't finish the replay.</b> Replaying makes memories harsher.<span class="src">Dannahy 2007</span></div></li>
+    <li><div><b>Use your own name.</b> It calms you down.<span class="src">Kross 2014</span></div></li>
+    <li><div><b>Plain details</b> (where, who, what) beat "why me?"<span class="src">Watkins 2012</span></div></li>
+    <li><div><b>Friend test.</b> Would you care if they did it?</div></li>
+    <li><div><b>Be kind to yourself.</b> Own it without drowning.<span class="src">Leary 2007</span></div></li>
    </ul>
-   <p class="note">Being kind to yourself after a mistake made people <b>more</b> likely to fix it.<span class="src">Breines &amp; Chen 2012</span></p>
-  </article>
+   <p class="aside">Being kind to yourself after a mistake made people more likely to fix it.<span class="src">Breines &amp; Chen 2012</span></p>
+  </div>
 
- </div>
- <div class="next"><button type="button" data-go="3" style="--c:var(--p3)"><i></i>Next: Speaking up →</button></div>
+ </div></div>
+ <div class="next"><button type="button" data-go="3">Next: <b>Speaking up →</b></button></div>
 </section>
 
 <!-- PART 3 -->
 <section class="part" id="sec3" role="tabpanel" aria-labelledby="tab3" style="--c:var(--p3)">
- <div class="ph"><div><small>Part 3 of 4</small><h2>Speaking up</h2></div><span class="spot">Spotlight onto <b>the idea</b></span></div>
- <div class="cards">
+ <div class="ph"><h2>Speaking up</h2><p>Spotlight onto <b>the idea.</b></p></div>
+ <div class="card"><div class="cols">
 
-  <article class="card wide">
-   <div class="ch"><span class="n">8</span><h3>Your 4 fears, answered</h3></div>
-   <div class="fears">
-    <div class="fear"><b>"I'm not good at it."</b><span class="say">Say: "Not yet. Reps fix this."</span><p>Across 30 trials, practice cut speaking fear a lot. (Ebrahimi 2019)</p></div>
-    <div class="fear"><b>"I have nothing good to say."</b><span class="say">Say: "A follow-up question counts."</span><p>People who ask follow-ups get liked more. (Harvard, Huang 2017)</p></div>
-    <div class="fear"><b>"I'll say it wrong."</b><span class="say">Say: "Rough is fine. Fix it out loud."</span><p>Nerves barely show. Speakers told this felt calmer and spoke better. (Savitsky 2003)</p></div>
-    <div class="fear"><b>"I made a fool of myself."</b><span class="say">Say: "They judged it softer. No replay."</span><p>People judge our slip-ups far less harshly than we expect. (Savitsky 2001)</p></div>
-   </div>
-  </article>
-
-  <article class="card">
-   <div class="ch"><span class="n">9</span><h3>Never "nothing to say"</h3></div>
-   <ol class="tips">
-    <li><span class="k">1</span><div><b>Build on it.</b> "I agree with __, and I'd add __."</div></li>
-    <li><span class="k">2</span><div><b>Ask.</b> "Can you say more about __?"</div></li>
-    <li><span class="k">3</span><div><b>PREP.</b> Point, reason, example, point.</div></li>
-    <li><span class="k">4</span><div><b>What? So what? Now what?</b><span class="src">Abrahams, Stanford</span></div></li>
-    <li><span class="k">5</span><div><b>Problem → solution → benefit.</b><span class="src">Abrahams</span></div></li>
-   </ol>
-   <div class="fig"><p class="fl">PREP in 4 sentences</p>
-    <ol class="list">
-     <li><i>P</i>The printing press was key.</li>
-     <li><i>R</i>It spread Luther's ideas fast.</li>
-     <li><i>E</i>The 95 Theses spread in weeks.</li>
-     <li><i>P</i>So the press mattered most.</li>
-    </ol></div>
-  </article>
-
-  <article class="card">
-   <div class="ch"><span class="n">10</span><h3>Before you speak</h3></div>
-   <ol class="tips">
-    <li><span class="k">1</span><div><b>Sigh 3 times.</b> 2 sniffs in, long breath out.<span class="src">Balban 2023</span></div></li>
-    <li><span class="k">2</span><div><b>Reframe.</b> "My racing heart is fuel." Bodies handled stress better.<span class="src">Jamieson 2012</span></div></li>
-    <li><span class="k">3</span><div><b>Say "I'm excited,"</b> not "calm down." It led to better speeches.<span class="src">Brooks 2014</span></div></li>
-    <li><span class="k">4</span><div><b>Use your name.</b> "[Your name], you can do this." Less distress.<span class="src">Kross 2014</span></div></li>
-    <li><span class="k">5</span><div><b>Write the fear.</b> "If I talk, ___ will happen." Check it after.<span class="src">Craske 2014</span></div></li>
-   </ol>
-   <div class="fig"><p class="fl">They froze too</p>
-    <ul class="list">
-     <li><i>•</i><div><b>Gandhi:</b> first court case, "my heart sank into my boots." Gave the fee back.</div></li>
-     <li><i>•</i><div><b>Warren Buffett:</b> "I would literally throw up." Took a $100 speaking class.</div></li>
-     <li><i>•</i><div><b>James Earl Jones:</b> stuttered and barely spoke for years. A teacher had him read his poem aloud.</div></li>
-    </ul></div>
-  </article>
-
-  <article class="card">
-   <div class="ch"><span class="n">11</span><h3>While you talk</h3></div>
+  <div class="topic">
+   <h3><i>8</i>Your 4 fears, answered</h3>
    <ul class="tips">
-    <li><span class="d"></span><div><b>Eyes out.</b> Watch their faces and the idea, not yourself. Watching yourself feeds fear.<span class="src">Clark &amp; Wells 1995</span></div></li>
-    <li><span class="d"></span><div><b>Drop safety moves.</b> No script, no looking down. Dropping them cut anxiety more.<span class="src">Wells 1995</span></div></li>
+    <li><div><b>"I'm not good at it."</b> <span class="say">"Not yet. Reps fix this."</span> Practice cut speaking fear a lot.<span class="src">Ebrahimi 2019</span></div></li>
+    <li><div><b>"I have nothing good to say."</b> <span class="say">"A follow-up question counts."</span><span class="src">Huang 2017</span></div></li>
+    <li><div><b>"I'll say it wrong."</b> <span class="say">"Rough is fine. Fix it out loud."</span> Nerves barely show.<span class="src">Savitsky 2003</span></div></li>
+    <li><div><b>"I made a fool of myself."</b> <span class="say">"They judged it softer. No replay."</span><span class="src">Savitsky 2001</span></div></li>
    </ul>
-   <div class="fig"><p class="fl">Rescue lines</p>
-    <ol class="list">
-     <li><i>1</i><div><b>Blank:</b> "I lost my train of thought. What I mean is __."</div></li>
-     <li><i>2</i><div><b>Wrong:</b> "Let me say that better."</div></li>
-     <li><i>3</i><div><b>Cold call:</b> "Not sure, but my first thought is __."</div></li>
-    </ol></div>
-   <p class="note">"A wrong answer is better than no answer."<span class="src">American Bar Association, cold-call advice</span></p>
-  </article>
+  </div>
 
-  <article class="card">
-   <div class="ch"><span class="n">12</span><h3>After: check it, don't replay it</h3></div>
+  <div class="topic">
+   <h3><i>9</i>Never "nothing to say"</h3>
+   <ol class="tips">
+    <li><div><b>Build on it.</b> "I agree with __, and I'd add __."</div></li>
+    <li><div><b>Ask.</b> "Can you say more about __?"</div></li>
+    <li><div><b>PREP:</b> point, reason, example, point. <i>The press was key. It spread Luther's ideas fast. The 95 Theses spread in weeks. So the press mattered most.</i></div></li>
+    <li><div><b>What? So what? Now what?</b><span class="src">Abrahams, Stanford</span></div></li>
+    <li><div><b>Problem → solution → benefit.</b><span class="src">Abrahams</span></div></li>
+   </ol>
+  </div>
+
+  <div class="topic">
+   <h3><i>10</i>Before you speak</h3>
+   <ol class="tips">
+    <li><div><b>Sigh 3 times.</b> 2 sniffs in, long breath out.<span class="src">Balban 2023</span></div></li>
+    <li><div><b>Reframe.</b> "My racing heart is fuel."<span class="src">Jamieson 2012</span></div></li>
+    <li><div><b>Say "I'm excited,"</b> not "calm down."<span class="src">Brooks 2014</span></div></li>
+    <li><div><b>Use your name.</b> "[Your name], you can do this."<span class="src">Kross 2014</span></div></li>
+    <li><div><b>Write the fear.</b> "If I talk, ___ will happen." Check it after.<span class="src">Craske 2014</span></div></li>
+   </ol>
+   <p class="aside">They froze too: Gandhi's "heart sank into my boots," Warren Buffett would "literally throw up," and James Earl Jones barely spoke for years.</p>
+  </div>
+
+  <div class="topic">
+   <h3><i>11</i>While you talk</h3>
    <ul class="tips">
-    <li><span class="d"></span><div><b>Check the fear.</b> Did what you wrote happen? Learning "it didn't" is what sticks.<span class="src">Craske 2014</span></div></li>
-    <li><span class="d"></span><div><b>Still scared?</b> It can still work. Calm isn't the goal.<span class="src">Craske 2014</span></div></li>
-    <li><span class="d"></span><div><b>No replay.</b> Replaying made people rate their talk worse later.<span class="src">Dannahy 2007</span></div></li>
-    <li><span class="d"></span><div><b>Next class, one rung up.</b> Steady practice cuts speaking fear.<span class="src">Ebrahimi 2019</span></div></li>
+    <li><div><b>Eyes out.</b> Watch their faces and the idea, not yourself.<span class="src">Clark &amp; Wells 1995</span></div></li>
+    <li><div><b>Drop safety moves.</b> No script, no looking down.<span class="src">Wells 1995</span></div></li>
    </ul>
-   <div class="fig"><p class="fl">Your fear ladder · start at the bottom</p>
-    <ol class="ladder">
-     <li style="--s:1"><i>1</i>Ask the professor after class</li>
-     <li style="--s:2"><i>2</i>Say one thing in a group</li>
-     <li style="--s:3"><i>3</i>"I agree, because…"</li>
-     <li style="--s:4"><i>4</i>"Can you say more about…?"</li>
-     <li style="--s:5"><i>5</i>Answer the professor</li>
-     <li style="--s:6"><i>6</i>Share your own point (PREP)</li>
-     <li style="--s:7"><i>7</i>A point with no notes</li>
-     <li style="--s:8"><i>8</i>Disagree, or handle a cold call</li>
-    </ol></div>
-  </article>
+   <p class="lab">Rescue lines</p>
+   <ul class="tips">
+    <li><div><b>Blank:</b> "I lost my train of thought. What I mean is __."</div></li>
+    <li><div><b>Wrong:</b> "Let me say that better."</div></li>
+    <li><div><b>Cold call:</b> "Not sure, but my first thought is __."</div></li>
+   </ul>
+  </div>
 
- </div>
- <div class="next"><button type="button" data-go="4" style="--c:var(--p4)"><i></i>Next: Performing →</button></div>
+  <div class="topic">
+   <h3><i>12</i>After: check it, don't replay it</h3>
+   <ul class="tips">
+    <li><div><b>Check the fear.</b> Did it happen? Learning "it didn't" is what sticks.<span class="src">Craske 2014</span></div></li>
+    <li><div><b>Still scared?</b> It can still work. Calm isn't the goal.</div></li>
+    <li><div><b>No replay.</b> Replaying makes you rate your talk worse.<span class="src">Dannahy 2007</span></div></li>
+    <li><div><b>Next class, one rung up.</b><span class="src">Ebrahimi 2019</span></div></li>
+   </ul>
+   <p class="lab">Fear ladder · easy to hard</p>
+   <ol class="tips">
+    <li><div>Ask the professor after class</div></li>
+    <li><div>Say one thing in a group</div></li>
+    <li><div>"I agree, because…" or "Can you say more about…?"</div></li>
+    <li><div>Answer the professor</div></li>
+    <li><div>Share your own point (PREP), then with no notes</div></li>
+    <li><div>Disagree, or handle a cold call</div></li>
+   </ol>
+  </div>
+
+ </div></div>
+ <div class="next"><button type="button" data-go="4">Next: <b>Performing →</b></button></div>
 </section>
 
 <!-- PART 4 -->
 <section class="part" id="sec4" role="tabpanel" aria-labelledby="tab4" style="--c:var(--p4)">
- <div class="ph"><div><small>Part 4 of 4</small><h2>Performing &amp; every day</h2></div><span class="spot">Spotlight onto <b>connecting</b></span></div>
- <div class="cards">
+ <div class="ph"><h2>Performing &amp; every day</h2><p>Spotlight onto <b>connecting.</b></p></div>
+ <div class="card"><div class="cols">
 
-  <article class="card">
-   <div class="ch"><span class="n">13</span><h3>"I have to perform"</h3></div>
+  <div class="topic">
+   <h3><i>13</i>"I have to perform"</h3>
    <ul class="tips">
-    <li><span class="d"></span><div><b>It has a name:</b> socially prescribed perfectionism. It feels like others expect perfect.<span class="src">Curran 2019</span></div></li>
-    <li><span class="d"></span><div><b>Opening up wins.</b> People who open up get liked <b>more</b>. Hiding makes them feel far away.<span class="src">Collins 1994 · Butler 2003</span></div></li>
+    <li><div><b>It has a name:</b> socially prescribed perfectionism. It feels like others expect perfect.<span class="src">Curran 2019</span></div></li>
+    <li><div><b>Opening up wins.</b> People who open up get liked more. Hiding makes them feel far away.<span class="src">Collins 1994, Butler 2003</span></div></li>
+    <li><div><b>Your flaws look brave</b> to others, not weak.<span class="src">Bruk 2018</span></div></li>
    </ul>
-   <p class="note">Your flaws look brave to others, not weak.<span class="src">Beautiful mess effect, Bruk 2018</span></p>
-   <blockquote class="quote">"You're imperfect, and you're wired for struggle, but you are worthy of love and belonging."<cite>Brené Brown · TEDxHouston 2010</cite></blockquote>
-  </article>
+   <blockquote class="quote">"You're imperfect, and you're wired for struggle, but you are worthy of love and belonging."<cite>Brené Brown, TEDxHouston 2010</cite></blockquote>
+  </div>
 
-  <article class="card">
-   <div class="ch"><span class="n">14</span><h3>Drop the act</h3></div>
+  <div class="topic">
+   <h3><i>14</i>Drop the act</h3>
    <ol class="tips">
-    <li><span class="k">1</span><div><b>Swap the goal.</b> "How can I connect?" not "make them like me."</div></li>
-    <li><span class="k">2</span><div><b>Drop one habit:</b> rehearsing, fake laughing, saying sorry too much.<span class="src">Wells 1995</span></div></li>
-    <li><span class="k">3</span><div><b>One real thing a day:</b> an opinion, or "I don't know."</div></li>
-    <li><span class="k">4</span><div><b>Test it.</b> Guess what happens, do it imperfectly, then check.<span class="src">CBT</span></div></li>
+    <li><div><b>Swap the goal.</b> "How can I connect?" not "make them like me."</div></li>
+    <li><div><b>Drop one habit:</b> rehearsing, fake laughing, saying sorry too much.<span class="src">Wells 1995</span></div></li>
+    <li><div><b>One real thing a day:</b> an opinion, or "I don't know."</div></li>
+    <li><div><b>Test it.</b> Guess what happens, do it imperfectly, then check.<span class="src">CBT</span></div></li>
    </ol>
-   <div class="fig"><p class="fl">4 lines for any moment</p>
-    <ol class="list">
-     <li><i>1</i>"They're not grading me."</li>
-     <li><i>2</i>"Good enough is good enough."</li>
-     <li><i>3</i>"Curious about them, not how I look."</li>
-     <li><i>4</i>"What would I tell a friend?"</li>
-    </ol></div>
-  </article>
+   <p class="aside">Any moment: "They're not grading me." "Good enough is good enough." "Curious about them, not how I look." "What would I tell a friend?"</p>
+  </div>
 
-  <article class="card" style="--c:var(--p5)">
-   <div class="ch"><span class="n">15</span><h3>The daily 3 minutes</h3></div>
+  <div class="topic">
+   <h3><i>15</i>The daily 3 minutes</h3>
    <ol class="tips">
-    <li><span class="k">1</span><div><b>Breathe</b> for 1 minute.</div></li>
-    <li><span class="k">2</span><div><b>Name it.</b> "I'm having the thought that…"<span class="src">Harris, ACT</span></div></li>
-    <li><span class="k">3</span><div><b>Kind words.</b> "This is hard. You're not alone."<span class="src">Neff</span></div></li>
-    <li><span class="k">4</span><div><b>One small step,</b> even if the feeling stays.</div></li>
+    <li><div><b>Breathe</b> for 1 minute.</div></li>
+    <li><div><b>Name it.</b> "I'm having the thought that…"<span class="src">Harris, ACT</span></div></li>
+    <li><div><b>Kind words.</b> "This is hard. You're not alone."<span class="src">Neff</span></div></li>
+    <li><div><b>One small step,</b> even if the feeling stays.</div></li>
    </ol>
-   <p class="note">You're the sky. Feelings are the weather.<span class="src">Russ Harris, ACT</span></p>
-   <a class="go3" href="index.html#breathe">Start the daily reset →</a>
-  </article>
+   <p class="aside">You're the sky. Feelings are the weather.<span class="src">Russ Harris</span></p>
+   <a class="go" href="index.html#breathe">Start the daily reset →</a>
+  </div>
 
- </div>
- <div class="next"><button type="button" data-go="1" style="--c:var(--p1)"><i></i>Back to Part 1</button></div>
+ </div></div>
+ <div class="next"><button type="button" data-go="1">Back to <b>Shame →</b></button></div>
 </section>
 
-<!-- bottom -->
-<div class="more">
- <div>
-  <p class="gl">Keep going</p>
-  <div class="truths">
-   <span>Remembering <b>≠</b> unforgiven</span><span>Handled <b>=</b> handled</span><span>Nervous <b>≠</b> bad at it</span><span>Real <b>&gt;</b> perfect</span>
-  </div>
-  <p class="gl" style="margin-top:22px">Need more help?</p>
-  <div class="rows">
-   <a href="tel:8014223035"><span class="ic" style="--c:#34a853"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>BYU CAPS · free counseling<br><span class="sub">801-422-3035 · CBT works best (Mayo-Wilson 2014)</span></span><span class="chev">›</span></a>
-   <a href="index.html#breathe"><span class="ic" style="--c:#e29a3b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></svg></span><span>Breathe now<br><span class="sub">3 slow sighs · about 30 seconds</span></span><span class="chev">›</span></a>
-  </div>
- </div>
- <div>
-  <p class="gl">More</p>
-  <div class="rows">
-   <a href="poster-print.html"><span class="ic" style="--c:#5b6a70"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg></span><span>Wall poster<br><span class="sub">All 15 cards on one printable page</span></span><span class="chev">›</span></a>
-   <details><summary><span class="ic" style="--c:#6a4fd0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/></svg></span><span>Go deeper<br><span class="sub">4 books</span></span><span class="chev">›</span></summary>
-    <div class="dd"><b>The Mindful Self-Compassion Workbook</b> · Neff &amp; Germer<br><b>How to Be Yourself</b> · Hendriksen<br><b>Think Faster, Talk Smarter</b> · Abrahams<br><b>Forgiving Ourselves</b> · Ulrich</div></details>
-   <details><summary><span class="ic" style="--c:#3268d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span>Sources<br><span class="sub">Every tip names where it came from</span></span><span class="chev">›</span></summary>
-    <div class="dd"><b>Research:</b> Gilovich 2000 · Savitsky 2001, 2003 · Boothby 2018 · Huang 2017 · Kross 2014 · Brooks 2014 · Jamieson 2012 · Balban 2023 · Dreisoerner 2021 · Clark &amp; Wells 1995 · Wells 1995 · Plasencia 2011 · Craske 2014 · Ebrahimi 2019 · Dannahy &amp; Stopa 2007 · Tangney 2014 · Leary 2007 · Breines &amp; Chen 2012 · Watkins 2012 · Bower 1981 · Berntsen 1996 · Dijk 2011 · Curran &amp; Hill 2019 · Collins &amp; Miller 1994 · Bruk 2018 · Butler 2003 · Mayo-Wilson 2014 · IOCDF · Abrahams · Brown 2010 · Neff · Harris (ACT)<br><b>Church:</b> Addiction Recovery Program 2023 · Runia 2025 · Uchtdorf 2007 · Packer 1995 · Wilcox 2011 · D&amp;C 58</div></details>
-  </div>
- </div>
+<div class="rows">
+ <a href="tel:8014223035"><span>BYU CAPS · free counseling<br><span class="sub">801-422-3035</span></span><span class="chev">›</span></a>
+ <a href="poster-print.html"><span>Wall poster<br><span class="sub">All 15 on one printable page</span></span><span class="chev">›</span></a>
+ <details><summary><span>Books and sources</span><span class="chev">›</span></summary>
+  <div class="dd"><b>Books:</b> The Mindful Self-Compassion Workbook (Neff &amp; Germer) · How to Be Yourself (Hendriksen) · Think Faster, Talk Smarter (Abrahams) · Forgiving Ourselves (Ulrich)<br><b>Research:</b> Gilovich 2000 · Savitsky 2001, 2003 · Boothby 2018 · Huang 2017 · Kross 2014 · Brooks 2014 · Jamieson 2012 · Balban 2023 · Dreisoerner 2021 · Clark &amp; Wells 1995 · Wells 1995 · Plasencia 2011 · Craske 2014 · Ebrahimi 2019 · Dannahy &amp; Stopa 2007 · Tangney 2014 · Leary 2007 · Breines &amp; Chen 2012 · Watkins 2012 · Bower 1981 · Berntsen 1996 · Dijk 2011 · Curran &amp; Hill 2019 · Collins &amp; Miller 1994 · Bruk 2018 · Butler 2003 · Mayo-Wilson 2014 · IOCDF · Abrahams · Brown 2010 · Neff · Harris (ACT)<br><b>Church:</b> Addiction Recovery Program 2023 · Runia 2025 · Uchtdorf 2007 · Packer 1995 · Wilcox 2011 · D&amp;C 58</div></details>
 </div>
+<p class="truths"><b>Remembering ≠ unforgiven.</b> Handled = handled. Nervous ≠ bad at it. Real &gt; perfect.</p>
 
 </main>
 
