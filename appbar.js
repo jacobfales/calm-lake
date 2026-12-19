@@ -12,7 +12,7 @@ breathe:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M
 tools:'<path d="M7 17a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 11 3 3 0 0 1 18 17z"/><path d="M12 21v-5M9.5 18.5 12 16l2.5 2.5"/>'};
 const T=[['poster','Poster','poster.html'],['learn','Learn','index.html#learn'],['breathe','Breathe','index.html#breathe'],['tools','Tools','index.html#tools']];
 const page=location.pathname.split('/').pop();
-const lit=page==='poster.html'?'poster':page==='reset.html'?'breathe':'learn';
+const lit=page.startsWith('poster')?'poster':page==='reset.html'?'breathe':'learn';
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const n=document.createElement('nav');n.id='mhbar';n.setAttribute('aria-label','App');
 n.innerHTML=T.map(([k,l,h])=>`<a href="${h}"${k===lit?' class="on"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>${l}</a>`).join('');
