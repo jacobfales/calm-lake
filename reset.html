@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797648633";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head><body>
+<title>Five Minute Reset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm column. A guided 5 step session on top, the "shame hits" card next, then grouped reference cards with a color bar each. */
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#1d2a38; --muted:#5b6b7c; --line:#d6dee7;
+  --accent:#2f5d8a; --accent-soft:#dfe9f3; --gold:#b8862b; --gold-soft:#f5ecd9;
+  --g1:#2f5d8a; --g2:#3f8a74; --g3:#b8862b; --g4:#8a4f6f; --g5:#5d6f8a;
+  --display:"Literata",Georgia,serif; --body:"Figtree",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121a23; --surface:#1a2531; --ink:#e6edf4; --muted:#9aaabb; --line:#2c3a49;
+  --accent:#86b2dd; --accent-soft:#22364b; --gold:#e0b664; --gold-soft:#3a3122;
+  --g1:#86b2dd; --g2:#6fc2a7; --g3:#e0b664; --g4:#d095b5; --g5:#a3b3cc; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a23; --surface:#1a2531; --ink:#e6edf4; --muted:#9aaabb; --line:#2c3a49;
+  --accent:#86b2dd; --accent-soft:#22364b; --gold:#e0b664; --gold-soft:#3a3122;
+  --g1:#86b2dd; --g2:#6fc2a7; --g3:#e0b664; --g4:#d095b5; --g5:#a3b3cc; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:28px 60px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.15}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+.sub{color:var(--muted);margin:6px 0 0}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.group{border-left:5px solid var(--c,var(--accent))}
+.group h2{color:var(--c,var(--ink))}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+li ul{margin-top:6px}
+b{font-weight:700}
+/* week dots */
+.week{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dot{width:34px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;color:var(--muted)}
+.dot span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.dot.on span{background:var(--gold);border-color:var(--gold)}
+.dot.today{color:var(--ink);font-weight:700}
+/* session */
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.done{background:var(--accent)}
+.steps i.now{background:var(--gold)}
+.stephead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);font-size:1.1rem}
+.say{background:var(--gold-soft);border-radius:10px;padding:14px 16px;font-family:var(--display);font-size:1.15rem;line-height:1.45}
+.say p{margin:0}
+.say p+p{margin-top:8px}
+.breath{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--accent-soft),var(--accent));transform:scale(.55)}
+.orb.run{animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(.55)}40%{transform:scale(1)}100%{transform:scale(.55)}}
+.cue{font-weight:700;font-size:1.1rem;min-height:1.6em}
+label{font-weight:600;font-size:.95rem}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:64px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button.btn{font:inherit;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,.chip:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:.88rem;color:var(--muted)}
+.done-box{text-align:center;padding:10px 0}
+.done-box h2{font-size:1.6rem}
+.sos ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.sos{background:var(--accent-soft);border-color:transparent}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair div{background:var(--bg);border-radius:10px;padding:12px;min-width:0}
+@media (max-width:460px){.pair{grid-template-columns:1fr}h1{font-size:1.7rem}}
+.help{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.orb.run{animation:none;transform:scale(.8)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">5 minutes a day</div>
+    <h1>Five Minute Reset</h1>
+    <p class="sub">Shame is a feeling, not a verdict. This is practice for letting it pass.</p>
+  </header>
+
+  <section class="card group" style="--c:var(--g2)">
+    <div class="eyebrow">Related pages</div>
+    <ul>
+      <li><a href="book.html" style="color:var(--accent)"><b>The Shame Reset</b></a>: cheat sheet for shame and self-consciousness, videos, Church talks, research</li>
+      <li><a href="https://claude.ai/artifact/FU7PkcHYQPYAAGdPGforYW" target="_blank" rel="noopener" style="color:var(--accent)"><b>Speak Up Plan</b></a>: fear ladder and class log for speaking up</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-label="This week">
+    <div class="eyebrow">This week</div>
+    <div class="week" id="week"></div>
+    <div class="note" id="streakNote">Missing a day resets nothing. Just start again.</div>
+  </section>
+
+  <!-- SESSION -->
+  <section class="card" id="session" aria-live="polite">
+    <div class="steps" id="bar"></div>
+    <div id="stage"></div>
+    <div class="row" id="nav">
+      <button class="btn ghost" id="back" type="button">Back</button>
+      <button class="btn" id="next" type="button">Start</button>
+    </div>
+  </section>
+
+  <!-- SOS -->
+  <section class="card sos">
+    <div class="eyebrow">When shame hits</div>
+    <h2>Notice. Soothe. Refuse. Step.</h2>
+    <ol>
+      <li><b>Notice:</b> "This is shame. A feeling, not a verdict."</li>
+      <li><b>Soothe:</b> hand on chest, then breathe.
+        <ul>
+          <li>In for 4, out for 6, five times</li>
+          <li>Or 2 quick sniffs in, 1 long breath out</li>
+        </ul>
+      </li>
+      <li><b>Refuse the story:</b> "I'm having the thought that I'm bad."</li>
+      <li><b>One kind step:</b> a 10 minute task, a walk, or text one safe person.</li>
+    </ol>
+  </section>
+
+  <!-- GUILT VS SHAME -->
+  <section class="card group" style="--c:var(--g1)">
+    <h2>Guilt or shame?</h2>
+    <div class="pair">
+      <div><h3>Guilt</h3><p class="note" style="margin:6px 0 0">"I did a bad thing." This is godly sorrow. It leads to a fix.</p></div>
+      <div><h3>Shame</h3><p class="note" style="margin:6px 0 0">"I am bad." It makes you hide. It is not true.</p></div>
+    </div>
+    <ul>
+      <li><b>Repair, not replay:</b> one fair fix, or "nothing left to fix."</li>
+      <li><b>Already repented?</b> Replaying it is rumination, not more repentance.</li>
+      <li><b>Friend test:</b> say to yourself what you would say to a friend.</li>
+    </ul>
+  </section>
+
+  <!-- ACT -->
+  <section class="card group" style="--c:var(--g2)">
+    <h2>ACT in six lines</h2>
+    <p class="note" style="margin:0">Stop fighting the feeling. Let it be there. Do what matters anyway.</p>
+    <ul>
+      <li><b>Accept:</b> "Shame is here. I can let it sit."</li>
+      <li><b>Unhook:</b> "I'm having the thought that..."</li>
+      <li><b>Be here now:</b> breath, feet on the floor, what you see.</li>
+      <li><b>The bigger you:</b> you are the sky, shame is the weather.</li>
+      <li><b>Values:</b> faith, family, Sydney, the lawyer you want to be.</li>
+      <li><b>Commit:</b> one small step while the feeling is still there.</li>
+    </ul>
+  </section>
+
+  <!-- FAITH -->
+  <section class="card group" style="--c:var(--g3)">
+    <h2>Faith, not a whip</h2>
+    <ul>
+      <li><b>Worth never changes:</b> you are a child of God. Mistakes do not touch that.</li>
+      <li><b>Pray for comfort:</b> "Stay with me in this feeling," not "prove I'm clean."</li>
+      <li><b>Grace covers this too:</b> Elder Holland taught that Christ's grace saves us "from our own persistent self-criticism."</li>
+      <li><b>Therapy plus prayer</b> is not weak faith.</li>
+    </ul>
+  </section>
+
+  <!-- WHY -->
+  <section class="card group" style="--c:var(--g5)">
+    <h2>Why this works</h2>
+    <ul>
+      <li><b>Naming a feeling</b> calms the brain's alarm (UCLA).</li>
+      <li><b>Self-compassion letters</b> cut shame in high-shame college students, and it lasted (randomized trial).</li>
+      <li><b>Short daily practice</b> sticks better than long practice you skip.</li>
+      <li><b>Shame shrinks when it's spoken</b> to one safe person.</li>
+      <li><b>Waves coming back is normal,</b> especially when you're stressed or tired.</li>
+    </ul>
+  </section>
+
+  <!-- HELP -->
+  <section class="card group help" style="--c:var(--g4)">
+    <h2>Real help</h2>
+    <ul>
+      <li><b>BYU CAPS:</b> 801-422-3035, caps.byu.edu. Free. Going back is normal.</li>
+      <li><b>Say:</b> "The shame keeps coming back. Can we work on shame itself?"</li>
+      <li><b>Ask for:</b> compassion focused therapy (CFT) or ACT.</li>
+      <li><b>Ask about scrupulosity</b> if you keep re-praying or re-confessing the same thing.</li>
+      <li><b>988:</b> call or text if it ever turns into not wanting to be alive.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+  var KEY='fmr-days';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+  function ymd(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
+  function drawWeek(){
+    var days=load(),w=document.getElementById('week'),names=['S','M','T','W','T','F','S'];w.innerHTML='';
+    var count=0;
+    for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=ymd(d),on=days.indexOf(k)>-1;if(on)count++;
+      var el=document.createElement('div');el.className='dot'+(on?' on':'')+(i===0?' today':'');
+      el.innerHTML='<span></span>'+(i===0?'Today':names[d.getDay()]);w.appendChild(el)}
+    document.getElementById('streakNote').textContent=count?count+' of the last 7 days. Missing a day resets nothing.':'Missing a day resets nothing. Just start again.';
+  }
+  drawWeek();
+
+  var steps=[
+    {t:'Breathe',secs:60,html:function(){return '<div class="breath"><div class="orb run" id="orb"></div><div class="cue" id="cue">Breathe in</div><div class="note">In for 4. Out for 6. Hand on your chest if it helps.</div></div>'},start:startBreath},
+    {t:'Name it',secs:30,html:function(){return '<div class="say"><p>"This is shame. A feeling, not a verdict."</p><p>"I\'m having the thought that I\'m bad."</p></div><p class="note" style="margin:0">Say them out loud or in your head. You don\'t have to argue with the thought.</p>'}},
+    {t:'The Savior\'s words',secs:60,html:function(){return '<p class="note" style="margin:0">Picture the Savior saying these to you, with no condemnation.</p><div class="say"><p>"This is hard."</p><p>"Everyone struggles. You are not alone in this."</p><p>"Be kind to yourself right now."</p></div>'}},
+    {t:'Three lines',secs:120,html:function(){return '<label for="w1">What happened (2 or 3 lines)</label><textarea id="w1"></textarea><label for="w2">What I would tell a friend</label><textarea id="w2"></textarea><label for="w3">One next step, or "nothing left to fix"</label><textarea id="w3"></textarea><div class="row"><button class="btn ghost" type="button" id="rip">Rip it up</button></div><p class="note" style="margin:0">Nothing here is saved. When you finish, rip it up.</p>'},start:function(){document.getElementById('rip').onclick=function(){['w1','w2','w3'].forEach(function(id){document.getElementById(id).value=''});this.textContent='Ripped up';}}},
+    {t:'One small step',secs:30,html:function(){var v=['Faith','Family','Sydney','School','Service','Health'];return '<label>What matters to me today</label><div class="chips">'+v.map(function(x){return '<button type="button" class="chip" aria-pressed="false">'+x+'</button>'}).join('')+'</div><label for="act">One small thing I will do, even if the feeling stays</label><input type="text" id="act" placeholder="Example: text my mom, study 10 minutes, go for a walk">'},start:function(){document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')}})}}
+  ];
+  var cur=-1,timer=null,breathT=null,left=0;
+  var stage=document.getElementById('stage'),bar=document.getElementById('bar'),next=document.getElementById('next'),back=document.getElementById('back');
+  bar.innerHTML=steps.map(function(){return '<i></i>'}).join('');
+  function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+  function stopAll(){clearInterval(timer);clearInterval(breathT)}
+  function startBreath(){var cue=document.getElementById('cue'),phase=0;function tick(){cue.textContent=phase<4?'Breathe in':'Breathe out';phase=(phase+1)%10}tick();breathT=setInterval(tick,1000)}
+  function paintBar(){[].forEach.call(bar.children,function(b,i){b.className=i<cur?'done':(i===cur?'now':'')})}
+  function intro(){stopAll();cur=-1;paintBar();back.hidden=true;next.textContent='Start';
+    stage.innerHTML='<div class="eyebrow">Today\'s practice</div><h2>Five steps, five minutes</h2><ul><li>Breathe, 1 min</li><li>Name it, 30 sec</li><li>The Savior\'s words, 1 min</li><li>Three lines, 2 min</li><li>One small step, 30 sec</li></ul><p class="note" style="margin:0">The timers are a guide. Tap Next whenever you are ready.</p>'}
+  function show(i){stopAll();cur=i;paintBar();var s=steps[i];back.hidden=false;next.textContent=i===steps.length-1?'Finish':'Next';
+    stage.innerHTML='<div class="stephead"><div><div class="eyebrow">Step '+(i+1)+' of '+steps.length+'</div><h2>'+s.t+'</h2></div><div class="clock" id="clock">'+fmt(s.secs)+'</div></div>'+s.html();
+    if(s.start)s.start();left=s.secs;timer=setInterval(function(){left--;var c=document.getElementById('clock');if(!c)return;if(left<=0){clearInterval(timer);c.textContent='Ready';return}c.textContent=fmt(left)},1000)}
+  function finish(){stopAll();cur=steps.length;paintBar();var d=load(),k=ymd(new Date());if(d.indexOf(k)<0){d.push(k);d=d.slice(-60);save(d)}drawWeek();back.hidden=true;next.textContent='Do it again';
+    stage.innerHTML='<div class="done-box"><div class="eyebrow">Done for today</div><h2>You showed up.</h2><p class="note">The feeling may come back. That is normal. You have the tools now.</p></div>'}
+  next.onclick=function(){if(cur===-1||cur>=steps.length){show(0)}else if(cur===steps.length-1){finish()}else show(cur+1)};
+  back.onclick=function(){if(cur<=0)intro();else show(cur-1)};
+  intro();
+})();
+</script>
+
+<script src="appbar.js"></script>
+</body></html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9d9c0">
+<title>Mental Health</title>
+<meta name="claude:search" content="A calm pocket app for hard thoughts. Breathe with a rising sun over a lake, pick the thought you are having to see short cue cards with steps, unhook a thought by typing it and letting it float away, and swipe through true, sourced quotes, and open a built-in library with the full book, a one-page poster and a guided five-minute reset. Works like a self-help or CBT and ACT coping app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4ec,#0d151c);--ink:light-dark(#1d2a30,#eef2f1);--mute:light-dark(#5b6a70,#9fb0b5);
+--card:light-dark(#ffffff,#15212b);--line:light-dark(#eadfd2,#243440);--acc:light-dark(#d4553a,#f39276);--acc-ink:light-dark(#fff,#1b0f0b);
+--sky1:light-dark(#f7c9a9,#0b1622);--sky2:light-dark(#fcefe3,#1e3242);--sun:light-dark(#f08a5d,#f4ead2);--glow:light-dark(#ffd9b8,#c9d6e0);
+--h1:light-dark(#b9c9c9,#2b4152);--h2:light-dark(#86a5aa,#1f3343);--h3:light-dark(#4b7884,#152635);--lake:light-dark(#2f5f6d,#0a1821);--shine:light-dark(#f6c6a4,#5d7381);
+--tab:light-dark(rgba(251,244,236,.88),rgba(13,21,28,.88))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:10px}
+a{color:inherit}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--tab);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--glow),var(--sun) 65%);box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 22%,transparent)}
+nav.tabs{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--tab);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;font-weight:600;font-size:12.5px;padding:8px 20px;border-radius:999px;color:var(--mute);min-height:52px;min-width:84px;justify-content:center}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.tabs svg{width:22px;height:22px;flex:none}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+ nav.tabs{left:0;right:0;bottom:0;transform:none;justify-content:space-around;border-radius:0;border-width:1px 0 0;box-shadow:none;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
+ nav.tabs a{min-width:0;flex:1;padding:6px 4px;border-radius:14px;font-size:12px}
+ nav.tabs a[aria-current=page]{background:none;color:var(--acc)}
+ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+section[data-view]{display:none}
+section[data-view].on{display:block}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.015em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.blk{padding-block:clamp(26px,4vw,48px)}
+
+/* hero scene */
+.hero{position:relative;height:clamp(300px,52vh,500px);overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 70%)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sunG{transform-box:fill-box;transform-origin:center;transition-property:transform;transition-timing-function:ease-in-out}
+.over{position:absolute;left:0;right:0;bottom:0;padding:0 max(16px,env(safe-area-inset-left,0px)) 22px;color:#fff}
+.over .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;padding:0}
+.say{flex:1 1 300px}
+.say h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.say p{margin:6px 0 0;font-size:17px;opacity:.95;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.bbtn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 22px;min-height:52px;font-weight:700;font-size:17px;background:#fff;color:#1d2a30;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.bbtn b{width:12px;height:12px;border-radius:50%;background:var(--sun)}
+.count{font-variant-numeric:tabular-nums}
+
+/* thoughts grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.th{display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px 18px;min-height:112px;transition:transform .15s,border-color .15s}
+.th:hover{transform:translateY(-2px);border-color:var(--c)}
+.th .q{font-size:19px;font-weight:600;line-height:1.25}
+.th .k{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:13.5px;color:var(--mute)}
+.th .k i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.th.big{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:var(--acc-ink);min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.th.big .q{font-size:20px}
+.th.big .k{color:inherit;opacity:.9;margin:0}
+
+/* case closed */
+.script{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,4vw,48px);align-items:start;background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(22px,4vw,44px)}
+.script h2{color:var(--bg)}
+.script .sub{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.steps .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.steps b{display:block;font-size:18px;line-height:1.3}
+.steps small{color:color-mix(in srgb,var(--bg) 65%,transparent);font-size:13.5px}
+.clap{margin-top:16px;border:0;border-radius:999px;padding:14px 22px;min-height:52px;font-weight:700;font-size:17px;background:var(--acc);color:var(--acc-ink)}
+@media(max-width:760px){.script{grid-template-columns:1fr}}
+
+/* help strip */
+.help{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:16px 20px;background:var(--card);font-size:15px}
+.help b{font-size:17px}
+.help span{color:var(--mute)}
+
+/* sheet */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:680px;max-height:92dvh;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,20,26,.5);backdrop-filter:blur(3px)}
+@media(max-width:700px){dialog{margin:auto 0 0;max-width:100%;border-radius:28px 28px 0 0;max-height:94dvh}}
+.sh{position:sticky;top:0;display:flex;align-items:flex-start;gap:12px;padding:22px 22px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,var(--bg)),var(--bg));border-bottom:1px solid var(--line)}
+.sh h3{margin:0;font-size:clamp(24px,4vw,30px);line-height:1.1;flex:1}
+.sh p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.sb{padding:18px 22px calc(26px + env(safe-area-inset-bottom,0px))}
+.lab{font-size:13px;font-weight:600;color:var(--mute);margin:18px 0 8px}
+.cues{display:flex;flex-direction:column;gap:10px}
+.cue{border-left:5px solid var(--c);padding:6px 0 6px 14px}
+.cue b{display:block;font-size:21px;line-height:1.3;font-weight:600}
+.cue small{color:var(--mute);font-size:13.5px}
+.fast{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.fast li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px}
+.fast .n{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.more{display:inline-flex;margin-top:18px;font-weight:600;color:var(--acc);text-decoration:none;min-height:44px;align-items:center}
+.warn{margin-top:14px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--acc) 12%,var(--card));font-size:15px}
+
+/* unhook */
+.flip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:820px){.flip{grid-template-columns:1fr}}
+.pad{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+label.big{display:block;font-weight:600;font-size:18px;margin-bottom:10px}
+textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:14px 16px;font-size:18px;line-height:1.4}
+.go{margin-top:12px;border:0;border-radius:999px;padding:14px 22px;min-height:52px;font-weight:700;font-size:17px;background:var(--ink);color:var(--bg)}
+.go:disabled{opacity:.4;cursor:default}
+.res{display:none;flex-direction:column;gap:12px;margin-top:18px}
+.res.on{display:flex}
+.step{border-radius:18px;padding:14px 16px;background:var(--bg);border:1px solid var(--line)}
+.step small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.step b{display:block;font-size:19px;line-height:1.35;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.two{display:flex;flex-wrap:wrap;gap:10px}
+.two button{flex:1 1 180px;border-radius:999px;padding:13px 18px;min-height:52px;font-weight:700;font-size:16px;border:2px solid var(--ink);background:none}
+.two button.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.sky{position:relative;height:clamp(300px,50vh,460px);border-radius:24px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.sky svg{position:absolute;inset:auto 0 0 0;width:100%;height:46%}
+.sky .stat{position:absolute;left:20px;top:18px;right:20px;color:var(--ink)}
+.sky .stat b{display:block;font-size:clamp(44px,7vw,64px);line-height:1;font-weight:700}
+.cloud{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);max-width:80%;background:rgba(255,255,255,.92);color:#1d2a30;border-radius:999px;padding:12px 22px;font-weight:600;font-size:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.12);animation:float 4.5s ease-in forwards}
+@keyframes float{0%{opacity:0;transform:translate(-50%,-30%) scale(.9)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-260%) scale(.7)}}
+.fixit{display:none;margin-top:4px}
+.fixit.on{display:block}
+.fixit input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;font-size:16px;margin-top:6px}
+
+/* truths */
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.tr{flex:0 0 min(86%,560px);scroll-snap-align:center;border-radius:28px;padding:clamp(24px,4vw,40px);min-height:clamp(280px,44vh,380px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;color:#fff;background:var(--c)}
+.tr q{font-size:clamp(23px,3.4vw,32px);line-height:1.25;font-weight:600;quotes:"\201C" "\201D"}
+.tr small{font-size:14px;opacity:.9}
+.tr small a{color:#fff}
+.dctl{display:flex;gap:10px;align-items:center;margin-top:14px}
+.dctl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.dctl span{color:var(--mute);font-size:14px;margin-left:6px}
+
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.bk{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#fff;background:var(--c);border-radius:26px;padding:24px;min-height:230px;box-shadow:0 10px 30px rgba(0,0,0,.12);transition:transform .15s}
+.bk:hover{transform:translateY(-3px)}
+.bk .sp{font-size:13.5px;opacity:.85}
+.bk b{font-size:clamp(26px,3.4vw,32px);line-height:1.05}
+.bk small{font-size:15px;opacity:.92;line-height:1.45}
+.bk .go2{margin-top:auto;font-weight:700}
+.lab2{font-weight:600;color:var(--mute);margin:28px 0 10px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.chs a{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:52px;font-weight:600}
+.chs a i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.cloud{opacity:0}}
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797648633";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<body>
+
+<header class="top">
+ <div class="brand"><i aria-hidden="true"></i>Mental Health</div>
+</header>
+
+<main>
+<!-- NOW -->
+<section data-view="now" id="v-now">
+ <div class="hero">
+  <svg class="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <defs>
+    <radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--glow)" stop-opacity=".9"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--h3)"/><stop offset="1" stop-color="var(--lake)"/></linearGradient>
+   </defs>
+   <g id="sunG"><circle cx="640" cy="220" r="190" fill="url(#gl)"/><circle cx="640" cy="220" r="72" fill="var(--sun)"/></g>
+   <path d="M0 300 C120 250 230 240 360 270 S600 230 720 262 S960 220 1200 250 V500 H0Z" fill="var(--h1)"/>
+   <path d="M0 330 C150 290 260 300 420 316 S700 280 860 300 S1080 290 1200 296 V500 H0Z" fill="var(--h2)"/>
+   <path d="M0 352 C200 334 330 338 520 346 S880 330 1200 340 V500 H0Z" fill="var(--h3)"/>
+   <rect y="352" width="1200" height="148" fill="url(#lk)"/>
+   <g fill="var(--shine)" opacity=".75"><rect x="580" y="372" width="120" height="3" rx="1.5"/><rect x="560" y="392" width="160" height="3" rx="1.5"/><rect x="602" y="414" width="76" height="3" rx="1.5"/><rect x="544" y="436" width="190" height="3" rx="1.5" opacity=".6"/><rect x="620" y="460" width="40" height="3" rx="1.5" opacity=".5"/></g>
+   <g fill="#fff" opacity=".55"><ellipse cx="240" cy="120" rx="90" ry="20"/><ellipse cx="290" cy="106" rx="60" ry="22"/><ellipse cx="1010" cy="160" rx="70" ry="14"/></g>
+  </svg>
+  <div class="over"><div class="wrap">
+   <div class="say"><h1 id="bTitle">Breathe with the sun</h1><p id="bSub">3 slow sighs · 30 seconds · then pick the thought below</p></div>
+   <button class="bbtn" id="bBtn" type="button"><b aria-hidden="true"></b><span id="bLbl">Start 3 breaths</span></button>
+  </div></div>
+ </div>
+
+ <div class="wrap blk">
+  <h2>Which thought is it?</h2>
+  <p class="sub">Tap the one that sounds like your head right now. You get short lines to say and 5 small steps.</p>
+  <div class="grid" id="grid"></div>
+ </div>
+
+ <div class="wrap" style="padding-bottom:clamp(26px,4vw,48px)">
+  <div class="script" id="script">
+   <div>
+    <h2>My script: case closed</h2>
+    <p class="sub">For when a thought says "I did something wrong" and it won't drop. Say each line, then clap once.</p>
+    <button class="clap" id="clap" type="button">Clap · case closed</button>
+    <p class="sub" id="clapMsg" style="margin-top:12px;min-height:1.5em" aria-live="polite"></p>
+   </div>
+   <ol class="steps">
+    <li><span class="n">1</span><div><b>"This is shame."</b><small>Name it</small></div></li>
+    <li><span class="n">2</span><div><b>"I wasn't perfect, and I did nothing wrong."</b><small>Face it</small></div></li>
+    <li><span class="n">3</span><div><b>"I know you're trying to protect me, but you're hurting me. I'm okay."</b><small>Say it to the critic, in a soft voice (idea from Kristin Neff)</small></div></li>
+    <li><span class="n">4</span><div><b>"Nothing to fix. Case closed."</b><small>If I really did mess up: "I fixed it by ___. Case closed."</small></div></li>
+    <li><span class="n">5</span><div><b>Clap once and go.</b><small>If it comes back: "Case closed." No arguing it again.</small></div></li>
+   </ol>
+  </div>
+ </div>
+
+ <div class="wrap" style="padding-bottom:40px">
+  <div class="help"><b>Need a person?</b><span>Call or text <b>988</b> any time (crisis line)</span><span>BYU CAPS: <b>801-422-3035</b></span><span>Low for 2+ weeks? Book a CAPS visit.</span></div>
+ </div>
+</section>
+
+<!-- LET GO -->
+<section data-view="unhook" id="v-unhook">
+ <div class="wrap blk">
+  <h2>Let a thought go</h2>
+  <p class="sub">Type the thought. You don't have to argue with it. You just step back from it, and let it float off. Nothing you type is saved.</p>
+  <div class="flip">
+   <div class="pad">
+    <label class="big" for="thought">What is the thought saying?</label>
+    <textarea id="thought" placeholder="Example: I'm so stupid for saying that"></textarea>
+    <button class="go" id="unhookBtn" type="button" disabled>Step back from it</button>
+    <div class="res" id="res" aria-live="polite">
+     <div class="step"><small>1 · Say it like this</small><b id="r1"></b></div>
+     <div class="step"><small>2 · Friend test</small><b>Would I say this to a friend? What would I say instead?</b></div>
+     <div class="step"><small>3 · Pick one</small>
+      <div class="two" style="margin-top:8px"><button type="button" id="fixBtn">There's one fix</button><button type="button" class="main" id="goBtn">Case closed · let it float</button></div>
+      <div class="fixit" id="fixit"><label for="fixText" style="font-size:14px;color:var(--mute)">The one fix, in a few words:</label><input id="fixText" placeholder="Example: text her sorry tonight"><button class="go" id="fixDone" type="button" style="margin-top:10px">Got it · let it float</button></div>
+     </div>
+    </div>
+   </div>
+   <div class="sky" id="sky">
+    <div class="stat"><b class="count" id="letCount">0</b><span id="letTxt">thoughts let go today</span></div>
+    <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 30 220 40 330 62 S520 30 600 48 V200 H0Z" fill="var(--h2)"/><path d="M0 110 C160 86 300 96 600 92 V200 H0Z" fill="var(--h3)"/><rect y="120" width="600" height="80" fill="var(--lake)"/></svg>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- TRUTHS -->
+<section data-view="truths" id="v-truths">
+ <div class="wrap blk">
+  <h2>Things that are true</h2>
+  <p class="sub">Swipe through. Each one is a real quote or study from The Shame Reset. Read the one you need slowly, twice.</p>
+  <div class="deck" id="deck" tabindex="0" aria-label="Truth cards"></div>
+  <div class="dctl"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button><button type="button" id="shuf" aria-label="Random card">⤨</button><span id="pos"></span></div>
+ </div>
+</section>
+<!-- LIBRARY -->
+<section data-view="library" id="v-library">
+ <div class="wrap blk">
+  <h2>Your library</h2>
+  <p class="sub">Everything you made, inside the app. Works with no internet (videos need internet).</p>
+  <div class="lib">
+   <a class="bk" href="book.html" style="--c:#2f5f6d"><span class="sp">13 chapters · 6 parts</span><b>The Shame Reset</b><small>The full pocket book: calm down fast, feeling watched, speaking up, shame, regret, low moods, mornings, work. Every fact has a source.</small><span class="go2">Open the book →</span></a>
+   <a class="bk" href="poster.html" style="--c:#d4553a"><span class="sp">One page</span><b>Shame Reset Poster</b><small>The one-look version. Good for when you don't want to read.</small><span class="go2">Open the poster →</span></a>
+   <a class="bk" href="reset.html" style="--c:#5f8a1e"><span class="sp">Guided timer</span><b>Five Minute Reset</b><small>A 5-minute guided practice for good days, so the tools work on bad ones.</small><span class="go2">Start the reset →</span></a>
+  </div>
+  <div class="lab2">Jump to a chapter</div>
+  <div class="chs" id="chs"></div>
+ </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Views">
+  <a href="#now" data-tab="now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></svg>Now</a>
+  <a href="#unhook" data-tab="unhook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 11 3 3 0 0 1 18 17z"/><path d="M12 21v-5M9.5 18.5 12 16l2.5 2.5"/></svg>Let go</a>
+  <a href="#truths" data-tab="truths"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="16" rx="3"/><path d="M8 3h10a3 3 0 0 1 3 3v11"/></svg>Truths</a>
+  <a href="#library" data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/><path d="M9 7h5"/></svg>Library</a>
+ </nav>
+
+<dialog id="sheet" aria-labelledby="sTitle"><div id="sheetIn"></div></dialog>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>
+{
+const BOOK='book.html';
+const F=[
+ {id:'sos',c:'#d6453a',q:'It\'s hitting hard right now',t:'Calm down fast',k:'Any feeling, hitting hard',
+  cues:[['Name it to tame it.','Dan Siegel, psychiatrist'],['This is a moment of suffering.','Kristin Neff, Self-Compassion Break'],['Suffering is a part of life.','Kristin Neff'],['May I be kind to myself.','Kristin Neff']],
+  steps:['<b>Sigh:</b> sniff, sniff, long breath out, 3 times','<b>Name it:</b> "This is ___."','<b>Rate it</b> 0 to 10','<b>7 or more?</b> Cold water on your face or a fast walk','<b>Shift:</b> back to the room or the task']},
+ {id:'awk',c:'#2f6fd6',q:'"Everyone saw that."',t:'Feeling watched',k:'Around people · cringe replays',
+  cues:[['People like you more than you think.','Yale liking-gap study, 2018'],['I\'m having the thought that everyone is judging me.','Russ Harris, ACT therapy'],['People notice me about half as much as I think.','Spotlight effect, Gilovich 2000']],
+  steps:['People notice about <b>half</b> as much as you think','<b>Look out:</b> listen for one detail they said','<b>Ask</b> one follow-up about it','<b>Cringe?</b> "Jacob, that was a small moment."','<b>Go:</b> no replay. Back to the room']},
+ {id:'speak',c:'#14897c',q:'"I\'ll say it wrong."',t:'Scared to speak up',k:'Class, lessons, groups',
+  cues:[['I am excited.','Alison Wood Brooks, Harvard, 2014'],['Not yet.','Carol Dweck, "The Power of Yet"'],['I\'m having the thought that I\'ll say it wrong.','Russ Harris, ACT therapy'],['Dare to be dull.','Matt Abrahams, Stanford']],
+  steps:['<b>Say:</b> "I\'m excited." Same body as fear','<b>One line:</b> "I think ___, because ___."','<b>Speak</b> in the first 10 minutes','<b>Slip?</b> "Let me say that better."','<b>After:</b> one grade only. Did I speak?']},
+ {id:'perform',c:'#c63c7e',q:'"They won\'t like the real me."',t:'Feeling like I have to perform',k:'Perfect or impressive, or else',
+  cues:[['You\'re imperfect, and you\'re wired for struggle, but you are worthy of love and belonging.','Brené Brown, TEDxHouston'],['People like you more than you think.','Yale liking-gap study, 2018'],['I\'m having the thought that they won\'t like the real me.','Russ Harris, ACT therapy']],
+  steps:['<b>Notice:</b> "I\'m performing."','<b>Swap the goal:</b> connect, don\'t impress','<b>Drop one habit:</b> over-rehearsing','<b>Say one real thing</b>','<b>After:</b> did they actually mind?']},
+ {id:'shame',c:'#e06a1f',q:'"I\'m a bad person."',t:'Shame about the past',k:'Old memories you regret',
+  cues:[['Not "I\'m bad." Just "I did something bad."','Brené Brown, Greater Good 2016'],['May I forgive myself.','Kristin Neff, Self-Compassion Break'],['This is a moment of suffering.','Kristin Neff']],
+  steps:['<b>Name it:</b> "This is shame."','<b>Body:</b> hand on chest. In 4, out 7, 3 times','<b>Be kind:</b> "This hurts. Everyone messes up."','<b>Fact:</b> "I did X. I already fixed it."','<b>Go:</b> back to one small task']},
+ {id:'regret',c:'#7d7166',q:'"That chapter proves I failed."',t:'Regret about a hard chapter',k:'A season you wish went better',
+  cues:[['The past is to be learned from but not lived in.','Elder Holland, BYU 2009'],['Each of us is more than the worst thing we\'ve ever done.','Bryan Stevenson, Just Mercy'],['You did what you knew how to do, and when you knew better, you did better.','Maya Angelou, as told by Oprah']],
+  steps:['<b>Say:</b> "One chapter, not the whole book."','<b>Remember:</b> "I finished."','<b>Accept:</b> "Past me did what I could."','<b>Turn it:</b> "Because of it, I now ___."','<b>Go:</b> learn from it, don\'t live in it']},
+ {id:'dumb',c:'#4f52c9',q:'"Why am I so stupid?"',t:'Calling myself stupid',k:'After a mistake',
+  cues:[['I\'m having the thought that I\'m stupid.','Russ Harris, ACT therapy'],['"I made a mistake." Not "I\'m a loser."','David Burns, distortions checklist'],['Not yet.','Carol Dweck'],['What is the first step I can take?','Edward Watkins, Exeter']],
+  steps:['<b>Catch it:</b> "There\'s the stupid voice."','<b>Swap:</b> "I made a mistake," not "I\'m stupid"','<b>How, not why:</b> "What\'s one fix?"','<b>Friend test:</b> would I say this to a friend?','<b>Go:</b> fix one thing or let it go']},
+ {id:'normal',c:'#5f8a1e',q:'"Why do I feel like this?"',t:'Just feeling bad',k:'Bad moods, weird thoughts',
+  cues:[['It is normal to feel sad or worried once in a while.','Sister Aburto, October 2019'],['Emotions are data, they are not directives.','Susan David, TED 2017'],['Discomfort is the price of admission to a meaningful life.','Susan David, TED 2017'],['94% of people get weird, unwanted thoughts.','Radomsky et al. 2014, 13 countries']],
+  steps:['<b>Name it:</b> "This is a normal feeling."','<b>Ask:</b> what is it telling me I care about?','<b>Weird thought?</b> "That\'s an intrusive thought." Let it float','<b>Change the channel:</b> a hymn you know by heart','<b>Do the next good thing</b> anyway']},
+ {id:'dep',c:'#4b6584',q:'"What\'s wrong with me?"',t:'Low mood that won\'t lift',k:'Low for days',
+  cues:[['Broken minds can be healed.','Elder Holland, "Like a Broken Vessel" 2013'],['Depression is not the result of weakness.','Sister Aburto, October 2019'],['Depression is also smaller than you.','Matt Haig, Reasons to Stay Alive'],['Do one small thing before you feel like it.','Behavioral activation']],
+  steps:['<b>Name it:</b> "This is the low mood talking."','<b>One tiny thing:</b> fun, done, or with someone','<b>Move:</b> even a short walk','<b>Reach one person:</b> one text counts','<b>2+ weeks?</b> CAPS 801-422-3035 · crisis: 988'],warn:true},
+ {id:'start',c:'#c98a0e',q:'"I\'m so behind."',t:'Can\'t start · feel behind',k:'Putting things off',
+  cues:[['Just get started.','Tim Pychyl, procrastination researcher'],['What\'s the next action?','David Allen, Getting Things Done'],['If ___, then I will ___.','Gollwitzer & Sheeran 2006, 94 tests']],
+  steps:['<b>Name it:</b> "the I\'m-behind feeling"','<b>Forgive:</b> "That\'s human. Today I start."','<b>Shrink it:</b> open it, write one bad sentence','<b>10 minutes,</b> then stopping is OK','<b>Say:</b> "I started."']},
+ {id:'morning',c:'#1f8fc4',q:'"The second I wake up, it floods in."',t:'Awful thoughts on waking',k:'First thing in the morning',
+  cues:[['Joy cometh in the morning.','Psalm 30:5'],['What can I see? What can I hear?','Edward Watkins, Exeter'],['Save it for worry time.','NHS, worry time']],
+  steps:['<b>Say:</b> "Morning alarm. Body, not truth."','<b>Feet on the floor</b> in 2 minutes','<b>Light + move:</b> blinds open, 5-minute walk','<b>Park it:</b> "Not now. 4:00."','<b>Say:</b> "Jacob, you\'re okay."']},
+ {id:'work',c:'#a3324f',q:'"It has to be perfect."',t:'Scared of messing up at work',k:'Mistakes, looking good enough',
+  cues:[['Learn. Burn. Return.','Cindra Kamphoff, NPR Life Kit'],['Flush it. Next play.','Positive Coaching Alliance'],['Good enough is good enough.','Thomas Curran, APA podcast'],['One bad cookie, not a bad cook.','from Moon, Gan & Critcher 2020']],
+  steps:['<b>Breathe:</b> one slow breath out','<b>Own it:</b> "I got ___ wrong. I\'m fixing it by ___."','<b>Learn:</b> "Next time, I will ___."','<b>Flush it:</b> do the hand motion','<b>Go:</b> next task, eyes out']}
+];
+const T=[
+ ['Broken minds can be healed.','Elder Holland, "Like a Broken Vessel," 2013','#4b6584'],
+ ['You\'re imperfect, and you\'re wired for struggle, but you are worthy of love and belonging.','Brené Brown, TEDxHouston','#c63c7e'],
+ ['The past is to be learned from but not lived in.','Elder Holland, BYU 2009','#7d7166'],
+ ['Each of us is more than the worst thing we\'ve ever done.','Bryan Stevenson, Just Mercy','#a3324f'],
+ ['Emotions are data, they are not directives.','Susan David, TED 2017','#5f8a1e'],
+ ['People notice you about half as much as you think.','Spotlight effect: 50% guessed, 23% noticed. Gilovich 2000','#2f6fd6'],
+ ['After a talk, people liked you more than you guessed.','The liking gap. Boothby et al., Yale 2018','#14897c'],
+ ['94% of people get weird, unwanted thoughts. Having them is normal.','Radomsky et al. 2014, 13 countries','#4f52c9'],
+ ['Depression is also smaller than you.','Matt Haig, Reasons to Stay Alive','#1f8fc4'],
+ ['Joy cometh in the morning.','Psalm 30:5','#e06a1f'],
+ ['You did what you knew how to do, and when you knew better, you did better.','Maya Angelou, as told by Oprah','#c98a0e'],
+ ['It is normal to feel sad or worried once in a while.','Sister Aburto, "Thru Cloud and Sunshine," 2019','#d6453a']
+];
+const $=id=>document.getElementById(id);
+
+/* views */
+const views=['now','unhook','truths','library'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'now';
+ views.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
+ document.querySelectorAll('[data-tab]').forEach(a=>a.dataset.tab===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='truths')posUpd();}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+
+/* thoughts grid */
+$('grid').innerHTML=F.map((f,i)=>`<button type="button" class="th${i===0?' big':''}" data-id="${f.id}" style="--c:${f.c}"><span class="q">${f.q}</span><span class="k"><i aria-hidden="true"></i>${f.t} · ${f.k}</span></button>`).join('');
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.th');if(b)openCard(b.dataset.id)});
+
+function openCard(id){const f=F.find(x=>x.id===id);const d=$('sheet');
+ d.style.setProperty('--c',f.c);
+ $('sheetIn').innerHTML=`<div class="sh"><div style="flex:1"><h3 id="sTitle">${f.q}</h3><p>${f.t}</p></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+ <div class="sb"><div class="lab">Say these, slowly</div><div class="cues">${f.cues.map(c=>`<div class="cue"><b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}</div>
+ <div class="lab">5 small steps</div><ol class="fast">${f.steps.map((s,i)=>`<li><span class="n">${i+1}</span><span>${s}</span></li>`).join('')}</ol>
+ ${f.warn?'<div class="warn">If it has lasted 2+ weeks, or you think about hurting yourself, talk to someone today. Call or text <b>988</b>. BYU CAPS: <b>801-422-3035</b>.</div>':''}
+ <a class="more" href="${BOOK}#${f.id}">Read the full chapter in The Shame Reset →</a></div>`;
+ d.showModal();d.querySelector('.sb').scrollTop=0;}
+$('sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===$('sheet'))$('sheet').close()});
+
+/* breathing */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sun=$('sunG');let run=null;
+const PH=[['Breathe in through your nose','In…',2000,1.22],['One more small sniff','Sniff…',1000,1.32],['Long, slow breath out','Out…',6000,1]];
+function setSun(s,ms){sun.style.transitionDuration=ms+'ms';sun.style.transform=`scale(${still?1:s})`}
+function stopB(msg){clearTimeout(run);run=null;setSun(1,800);$('bLbl').textContent='Start 3 breaths';
+ $('bTitle').textContent=msg?'Now name it':'Breathe with the sun';$('bSub').textContent=msg||'3 slow sighs · 30 seconds · then pick the thought below';}
+$('bBtn').addEventListener('click',()=>{if(run!==null){stopB();return}
+ let r=0,p=0;$('bLbl').textContent='Stop';
+ const tick=()=>{if(r===3){stopB('Say "This is ___." Then pick the thought below.');return}
+  const [sub,tt,ms,sc]=PH[p];$('bTitle').textContent=tt;$('bSub').textContent=`${sub} · breath ${r+1} of 3`;setSun(sc,ms);
+  p++;if(p===3){p=0;r++}run=setTimeout(tick,ms)};
+ run=0;tick();});
+
+/* case closed */
+$('clap').addEventListener('click',()=>{$('clapMsg').textContent='Case closed. Go do the next thing.';bump()});
+
+/* counter (only counts, never the text) */
+const day=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function getC(){try{const o=JSON.parse(localStorage.getItem('mh-letgo')||'{}');return o[day()]|0}catch(e){return 0}}
+function bump(){let o={};try{o=JSON.parse(localStorage.getItem('mh-letgo')||'{}')}catch(e){}
+ o={[day()]:(o[day()]|0)+1};try{localStorage.setItem('mh-letgo',JSON.stringify(o))}catch(e){} showC(o[day()]);}
+function showC(n){$('letCount').textContent=n;$('letTxt').textContent=n===1?'thought let go today':'thoughts let go today'}
+showC(getC());
+
+/* let go */
+const ta=$('thought');
+ta.addEventListener('input',()=>{$('unhookBtn').disabled=!ta.value.trim()});
+$('unhookBtn').disabled=!ta.value.trim();
+$('unhookBtn').addEventListener('click',()=>{const s=ta.value.trim().replace(/[.!?]+$/,'');if(!s)return;
+ const low=s.charAt(0).toLowerCase()+s.slice(1);
+ $('r1').textContent=`"I'm having the thought that ${low}."`;
+ $('res').classList.add('on');$('fixit').classList.remove('on');$('res').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'});});
+$('fixBtn').addEventListener('click',()=>{$('fixit').classList.add('on');$('fixText').focus()});
+function float(){const s=ta.value.trim();if(!s)return;
+ const c=document.createElement('div');c.className='cloud';c.textContent=s.length>70?s.slice(0,68)+'…':s;$('sky').appendChild(c);
+ setTimeout(()=>c.remove(),4600);bump();
+ ta.value='';$('fixText').value='';$('unhookBtn').disabled=true;$('res').classList.remove('on');
+ if(innerWidth<820)$('sky').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});}
+$('goBtn').addEventListener('click',float);$('fixDone').addEventListener('click',float);
+
+/* truths */
+$('deck').innerHTML=T.map(x=>`<article class="tr" style="--c:${x[2]}"><q>${x[0]}</q><small>${x[1]}</small></article>`).join('');
+const cards=()=>[...$('deck').children];
+function cur(){const d=$('deck'),mid=d.scrollLeft+d.clientWidth/2;let b=0,bd=1e9;cards().forEach((c,i)=>{const m=c.offsetLeft+c.offsetWidth/2,dd=Math.abs(m-mid);if(dd<bd){bd=dd;b=i}});return b}
+function go(i){const c=cards();i=(i+c.length)%c.length;c[i].scrollIntoView({behavior:still?'auto':'smooth',inline:'center',block:'nearest'})}
+function posUpd(){$('pos').textContent=`${cur()+1} of ${T.length}`}
+$('prev').addEventListener('click',()=>go(cur()-1));$('next').addEventListener('click',()=>go(cur()+1));
+$('shuf').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*T.length)}while(i===cur());go(i)});
+$('deck').addEventListener('scroll',()=>{clearTimeout(window._pt);window._pt=setTimeout(posUpd,80)});
+$('deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+/* library chapters */
+$('chs').innerHTML=F.map(f=>`<a href="${BOOK}#${f.id}" style="--c:${f.c}"><i aria-hidden="true"></i>${f.t}</a>`).join('')+`<a href="${BOOK}#daily" style="--c:#7c3aed"><i aria-hidden="true"></i>5 minutes a day, on good days</a><a href="${BOOK}#science" style="--c:#475569"><i aria-hidden="true"></i>How sure is all this? (research)</a>`;
+posUpd();
+}
+</script>
+</body>
+</html>
