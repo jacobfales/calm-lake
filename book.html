@@ -5,7 +5,7 @@
 .pickd>summary span{font-weight:500;font-size:13px;color:var(--mf);margin-left:6px}
 .pickd>.deck{padding:0 14px 16px;margin-top:0}
 
-</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797654835";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head><body>
+</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797664663";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head><body>
 <title>The Shame Reset</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2326,5 +2326,210 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
 })();
 </script>
 
+<!--COURSE--><style>/* Course mode for book.html: a chapter page (hero + lesson list) and a one-lesson-at-a-time player.
+   Same colors as the app (index.html). Serif titles like Apple's New York. */
+:root[data-theme="dark"] body.cm{--bg:#0d151c;--card:#15212b;--muted:#1b2a35;--line:#243440;--mf:#9fb0b5;--fg:#eef2f1}
+html:has(body.cm){background:#0d151c}
+body.cm{--serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;--app:Lexend,-apple-system,system-ui,sans-serif;background:var(--bg)}
+body.cm-course .wrap,body.cm-lesson #course{display:none}
+body:not(.cm) #course,body:not(.cm-lesson) #ptop,body:not(.cm-lesson) #pbot{display:none}
+
+/* ---------- chapter page ---------- */
+#course{max-width:1040px;margin:0 auto;font-family:var(--app);color:var(--fg)}
+.cback{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;color:var(--mf)}
+.cback:hover{color:var(--fg)}
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:6px}
+@media(min-width:880px){.cwrap{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:start}.cside{position:sticky;top:24px}}
+.chero{position:relative;overflow:hidden;border-radius:30px;aspect-ratio:4/3;background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,#fff 22%,var(--tc)),var(--tc) 55%,color-mix(in srgb,#000 28%,var(--tc)));display:grid;place-items:center;box-shadow:0 24px 60px -20px color-mix(in srgb,var(--tc) 70%,transparent)}
+.chero::before,.chero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.chero::before{width:70%;aspect-ratio:1;right:-18%;bottom:-30%}
+.chero::after{width:38%;aspect-ratio:1;left:-10%;top:-12%}
+.cemo{position:relative;font-size:min(120px,26vw);line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.cdone{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.92);color:#0d151c;font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px}
+.ceye{margin:22px 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ctitle{font:700 clamp(30px,4vw,38px)/1.1 var(--serif);margin:0;letter-spacing:-.01em}
+.cdesc{font-size:17px;line-height:1.5;color:var(--mf);margin:10px 0 0}
+.cfacts{display:flex;gap:16px;margin-top:14px;font-size:14.5px;color:var(--mf)}
+.cfacts span{display:inline-flex;align-items:center;gap:6px}
+.cbar{height:6px;border-radius:9px;background:var(--line);margin-top:16px;overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.cgo{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;min-height:56px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:700;font-size:17px}
+.cgo:hover{opacity:.92}
+.cgo svg{width:18px;height:18px}
+.clab{font-size:14px;font-weight:600;color:var(--mf);margin:0 0 10px 4px}
+.clist{list-style:none;margin:0;padding:0}
+.clist a{display:grid;grid-template-columns:52px minmax(0,1fr) 26px;gap:16px;align-items:center;padding:12px 8px;min-height:76px;border-radius:18px;text-decoration:none;color:inherit}
+.clist a:hover{background:var(--card)}
+.clist li+li a{position:relative}
+.clist li+li a::before{content:"";position:absolute;left:76px;right:8px;top:0;border-top:1px solid var(--line)}
+.lth{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:700;background:color-mix(in srgb,var(--tc) 32%,var(--card));color:#fff}
+.lt{font-weight:600;font-size:17px;line-height:1.3}
+.lt small{display:block;font-weight:400;font-size:14px;color:var(--mf);margin-top:3px}
+.lst{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:transparent}
+.clist a.done .lst{background:var(--c);border-color:var(--c);color:var(--bg)}
+.clist a.here .lt small{color:var(--c);font-weight:600}
+.cnext{display:flex;align-items:center;gap:16px;margin-top:28px;padding:18px 20px;border-radius:22px;background:var(--card);text-decoration:none;color:inherit}
+.cnext .ne{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--ntc)}
+.cnext b{display:block;font-size:17px}
+.cnext small{font-size:13.5px;color:var(--mf)}
+.cnext .ar{margin-left:auto;font-size:22px;color:var(--mf)}
+
+/* ---------- lesson player ---------- */
+body.cm-lesson{padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body.cm-lesson #mhbar{display:none}
+body.cm-lesson{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+body.cm-lesson .wrap{max-width:720px}
+body.cm-lesson .wrap>*:not(details.sec.cur),body.cm-lesson details.sec>summary,body.cm-lesson .lesson:not(.on),body.cm-lesson .pager,body.cm-lesson .closeb{display:none!important}
+body.cm-lesson details.sec,body.cm-lesson details.sec .sb{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}
+#ptop{position:fixed;z-index:50;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-family:var(--app)}
+#ptop .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.px{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--card);color:var(--fg);display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.px svg{width:18px;height:18px}
+.segs{flex:1;display:flex;gap:5px}
+.segs i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.segs i.on{background:var(--c)}
+.pcount{font-size:14px;font-weight:600;color:var(--mf);min-width:40px;text-align:right}
+#pbot{position:fixed;z-index:50;left:0;right:0;bottom:0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 30%);font-family:var(--app)}
+#pbot .in{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.pb{min-height:56px;border-radius:999px;border:0;font:700 17px var(--app);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 22px}
+.pb.back{background:var(--card);color:var(--fg);width:56px;padding:0}
+.pb.back[disabled]{opacity:.35;cursor:default}
+.pb.next{flex:1;background:var(--fg);color:var(--bg)}
+.pb svg{width:18px;height:18px}
+.leye{font:600 13px var(--app);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin:8px 0 8px}
+
+/* lesson content: one calm column, no boxes inside boxes */
+body.cm-lesson .lesson{font-size:18px;line-height:1.6}
+body.cm-lesson .part{display:block;border:0;margin:0 0 22px;padding:0}
+body.cm-lesson .part .tag{display:none}
+body.cm-lesson .part h2{font:700 clamp(28px,4.2vw,36px)/1.15 var(--serif);letter-spacing:-.01em}
+body.cm-lesson .split{display:block}
+body.cm-lesson .split+.part,body.cm-lesson .split+.split{margin-top:28px}
+body.cm-lesson .txt ul{gap:14px;padding-left:22px}
+body.cm-lesson .txt li{padding-left:4px}
+body.cm-lesson .txt li::marker{color:var(--c)}
+body.cm-lesson .txt .src{font-size:14px}
+body.cm-lesson .viz{margin-top:26px;border:0;border-radius:24px;background:var(--card);padding:22px}
+body.cm-lesson .vlab{font:600 12.5px var(--app);letter-spacing:.08em;color:var(--mf);margin-bottom:14px}
+body.cm-lesson .cap{font-size:14px}
+body.cm-lesson .parent{border:0;background:var(--muted);border-radius:16px;padding:10px 20px}
+body.cm-lesson .kid{border:0!important;border-radius:16px;padding:14px 10px}
+body.cm-lesson .kid.S{background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+body.cm-lesson .kid.G{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+body.cm-lesson .day{border:0;background:var(--muted)}
+body.cm-lesson .day.on{background:color-mix(in srgb,var(--c) 22%,var(--card))}
+body.cm-lesson .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+@media(max-width:600px){body.cm-lesson .lesson{font-size:17px}.cwrap{gap:20px}.chero{aspect-ratio:16/10}}
+@media (prefers-reduced-motion:no-preference){body.cm-lesson .lesson.on{animation:lin .28s ease-out}@keyframes lin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+/* cue cards page */
+body.cm-cards .wrap{max-width:1040px}
+body.cm-cards .wrap>*:not(#pick),body.cm-cards #pick>summary{display:none!important}
+body.cm-cards #pick{border:0;background:none;margin:0}
+body.cm-cards #pick>.deck{padding:0}
+</style>
+<script>window.LEARN=[{"name":"Right now","chapters":[{"id":"sos","emoji":"🆘","num":"1","title":"Calm down fast","short":"Calm down fast","desc":"Use this first, for any bad feeling. Works in 30 seconds to 10 minutes.","tile":"#b4453a","lessons":[{"t":"Sigh · Name · Shift","min":1},{"t":"🌡️ Pick the tool by how strong it is","min":1},{"t":"🤫 Can't leave? Class, a talk, a meeting","min":1},{"t":"🔬 How sure + ⚠️ myths","min":1},{"t":"🎥 Videos for the moment","min":1}]}]},{"name":"Around other people","chapters":[{"id":"awk","emoji":"😬","num":"2","title":"Feeling watched or awkward","short":"Feeling watched or awkward","desc":"Feeling like everyone is watching or judging you, and cringe replays after.","tile":"#2f5fa8","lessons":[{"t":"🧠 3 brain tricks that lie to you","min":1},{"t":"💬 In a conversation","min":1},{"t":"🌀 When a cringe memory hits","min":1},{"t":"⛪ Church + 📚 books on feeling not good enough","min":1},{"t":"🎥 Videos on awkwardness","min":1}]},{"id":"speak","emoji":"🎤","num":"3","title":"Scared to speak up","short":"Scared to speak up","desc":"Fear of talking in class, lessons, or groups.","tile":"#1d7a70","lessons":[{"t":"Your 4 fears, answered","min":2},{"t":"🧩 What to say: one line, every time","min":2},{"t":"🌀 Overthinking what you'll say","min":2},{"t":"📖 Overthinking the material","min":1},{"t":"⏱️ Before · during · after class","min":1},{"t":"🪜 Climb slowly: the fear ladder","min":1},{"t":"⚖️ For law school: cold calls","min":1},{"t":"🛟 Rescue lines + 🩹 heal the old memory","min":1},{"t":"📚 Books + 🏆 people who beat it","min":1},{"t":"🎥 Videos on speaking up","min":1}]},{"id":"perform","emoji":"🎭","num":"4","title":"Feeling like I have to perform","short":"Feeling like I have to perform","desc":"Feeling like people only like you if you're perfect or impressive.","tile":"#a3406d","lessons":[{"t":"What's going on · the performance loop","min":1},{"t":"🔬 Proof: people like the real you more","min":1},{"t":"🧰 6 tools, explained","min":1},{"t":"🧪 This week's test · \"Imperfect and present\"","min":1},{"t":"⚠️ What backfires + 📚 books","min":1},{"t":"🎥 Videos on performing + people-pleasing","min":1}]}]},{"name":"How I see myself","chapters":[{"id":"shame","emoji":"🔥","num":"5","title":"Shame about things I did in the past","short":"Shame about the past","desc":"Old memories of things you did and regret.","tile":"#c2622a","lessons":[{"t":"The big idea · turn shame into guilt","min":1},{"t":"Weekly practice","min":1},{"t":"⛪ What the Church says about shame","min":1},{"t":"📚 Books + 🗣️ people who've been there","min":1},{"t":"🎥 Videos on shame","min":1}]},{"id":"regret","emoji":"😔","num":"6","title":"Regret about a hard chapter","short":"Regret about a hard chapter","desc":"A season you're embarrassed about, like a mission, a job, or a year you wish you'd done better.","tile":"#7a6a5c","lessons":[{"t":"What's going on · why a hard chapter still stings","min":1},{"t":"🧔 People who fell short and came back","min":1},{"t":"🔬 Proof: how people really move on","min":1},{"t":"✍️ Rewrite the story · 15 minutes, once","min":1},{"t":"⛪ What the Church says","min":1},{"t":"⚠️ What backfires + 🚩 when to get help + 📚 books","min":1},{"t":"🎥 Videos on regret + coming home","min":1}]},{"id":"dumb","emoji":"🧠","num":"7","title":"\"Why am I so stupid?\"","short":"\"Why am I so stupid?\"","desc":"Calling yourself stupid after mistakes, or feeling dumb for years.","tile":"#5a4fb0","lessons":[{"t":"What's going on · where the \"stupid\" voice comes from","min":1},{"t":"🔬 Proof: being harsh makes you worse, not smarter","min":1},{"t":"🔄 When it hits · swap the words","min":1},{"t":"🧾 Notice the other side","min":1},{"t":"⛪ How God measures you","min":1},{"t":"⚠️ What backfires + 🚩 when to get help + 📚 books","min":1},{"t":"🎥 Videos on feeling stupid + self-kindness","min":1}]}]},{"name":"Low moods","chapters":[{"id":"normal","emoji":"🌦️","num":"8","title":"Is it normal to just feel bad?","short":"Is it normal to feel bad?","desc":"Bad days, bad moods, and weird or bad thoughts. Yes, they're normal. Here's what to do with them.","tile":"#4d7a2c","lessons":[{"t":"🌦️ Yes, everyone feels bad sometimes","min":2},{"t":"💭 Weird or bad thoughts are normal too","min":1},{"t":"🤲 Is it okay? Allow it, don't fight it","min":1},{"t":"👣 What to do with a normal bad feeling","min":1},{"t":"⛪ What the Church says","min":1},{"t":"🚦 Normal vs. time to get help","min":1},{"t":"🎥 Videos on normal bad feelings","min":1}]},{"id":"dep","emoji":"🌧️","num":"9","title":"Depression and shame","short":"Depression and shame","desc":"Low mood that sticks around, and the shame that says something's wrong with you.","tile":"#3f5877","lessons":[{"t":"What depression is (and isn't)","min":2},{"t":"🧩 Why people get it · a pile, not one thing","min":1},{"t":"🔁 How shame and depression feed each other","min":1},{"t":"🔬 What works · the proof","min":1},{"t":"👣 Small steps on a low day","min":1},{"t":"⛪ What the Church says","min":1},{"t":"🗣️ People who lived it","min":1},{"t":"⚠️ What backfires + 🚩 when to get help + 📚 books","min":2},{"t":"🎥 Videos on depression","min":1}]}]},{"name":"Daily life","chapters":[{"id":"start","emoji":"⏳","num":"10","title":"Shame about not starting","short":"Shame about not starting","desc":"Putting things off, then feeling ashamed that you're behind.","tile":"#a87612","lessons":[{"t":"What's going on · the \"I'm behind\" loop","min":1},{"t":"🔬 Proof: being kind makes you start sooner","min":2},{"t":"🚪 The 5-step restart · when you're stuck right now","min":1},{"t":"🧱 Lower the wall first (ADHD tricks)","min":1},{"t":"⛪ Never too late + ✅ count your starts","min":1},{"t":"⚠️ What backfires + 📚 books + 🗣️ people who get it","min":1},{"t":"🎥 Videos on starting","min":1}]},{"id":"morning","emoji":"🌅","num":"11","title":"Awful thoughts when I wake up","short":"Awful thoughts when I wake up","desc":"Bad thoughts that flood in right when you wake up.","tile":"#2a7ba3","lessons":[{"t":"What's going on · why mornings hit hardest","min":2},{"t":"🌀 Rumination · why the thoughts loop","min":1},{"t":"🛏️ The first 10 minutes · a morning plan","min":1},{"t":"🅿️ Park it for later · worry time","min":1},{"t":"⛪ New every morning + ✅ count your mornings","min":1},{"t":"⚠️ What backfires + 🚩 when to get help + 📚 books","min":1},{"t":"🎥 Videos on mornings + replaying","min":1}]},{"id":"work","emoji":"💼","num":"12","title":"Scared of messing up at work","short":"Scared of messing up at work","desc":"Worry about mistakes, not doing it perfectly, or not looking good enough.","tile":"#9b3550","lessons":[{"t":"🧠 6 memory tricks","min":2},{"t":"🙋 You're not the only one","min":1},{"t":"⏱️ Made a mistake? The 1-minute plan","min":1},{"t":"💯 \"It has to be perfect\"","min":1},{"t":"🪞 \"Do I look good enough?\"","min":1},{"t":"🧪 This week's test · good enough on purpose","min":1},{"t":"⛪ What the Church says","min":1},{"t":"⚠️ What backfires + 🚩 when to get help + 📚 books","min":1},{"t":"🎥 Videos on mistakes + looks","min":1}]}]},{"name":"Good days","chapters":[{"id":"daily","emoji":"🧘","num":"13","title":"5 minutes a day, on good days","short":"A few minutes a day","desc":"Practice on good days, so the tools work on bad ones.","tile":"#6a49ad","lessons":[{"t":"4 steps, 3 minutes","min":1}]}]},{"name":"The research","chapters":[{"id":"science","emoji":"🔬","num":"Appendix","title":"How sure is all this?","short":"How sure is all this?","desc":"How sure each finding is, traps, and every word explained.","tile":"#46505e","lessons":[{"t":"How sure is each finding?","min":3},{"t":"Traps","min":1},{"t":"All eleven in one picture","min":2},{"t":"All the words","min":8}]}]}];</script>
+<script>/* Course mode for book.html. #shame = chapter page, #shame/2 = lesson 2 of that chapter.
+   Splits each chapter into lessons (one per .part heading) without changing the book text. */
+(function(){
+  var LEARN=window.LEARN||[],CH={},ORDER=[];
+  LEARN.forEach(function(g){g.chapters.forEach(function(c){c.group=g.name;CH[c.id]=c;ORDER.push(c.id)})});
+  var EMO=/^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*/u;
+  var ICON={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function done(id){return load('sr-les-'+id,[])}
+  function markDone(id,n){var d=done(id);if(d.indexOf(n)<0){d.push(n);save('sr-les-'+id,d)}try{localStorage.setItem('sr-read-'+id,'1')}catch(e){}}
+
+  /* wrap each chapter's content into .lesson blocks */
+  var L={};
+  [].forEach.call(document.querySelectorAll('details.sec'),function(d){
+    var sb=d.querySelector('.sb');if(!sb)return;var kids=[].slice.call(sb.childNodes),pre=[],cur=null,list=[];
+    kids.forEach(function(n){
+      if(n.nodeType===1&&n.classList.contains('part')){cur=document.createElement('div');cur.className='lesson';sb.appendChild(cur);cur.appendChild(n);
+        if(!list.length)pre.forEach(function(p){cur.appendChild(p)});list.push(cur);return}
+      if(n.nodeType===1&&(n.classList.contains('pager')||n.classList.contains('closeb')))return;
+      if(cur)cur.appendChild(n);else pre.push(n);
+    });
+    list.forEach(function(les,i){var e=document.createElement('div');e.className='leye';les.insertBefore(e,les.firstChild);e.dataset.i=i});
+    L[d.id]=list;
+  });
+
+  var course=document.createElement('div');course.id='course';
+  var top=document.createElement('div');top.id='ptop';
+  var bot=document.createElement('div');bot.id='pbot';
+  document.body.insertBefore(course,document.body.firstChild);document.body.appendChild(top);document.body.appendChild(bot);
+  var accent=function(d){return getComputedStyle(d).getPropertyValue('--c')};
+
+  function title(t){var m=t.match(EMO);return m?{e:m[1],t:t.slice(m[0].length)}:{e:'',t:t}}
+
+  function showCourse(id){
+    var c=CH[id],d=document.getElementById(id),les=c.lessons,dn=done(id),last=load('sr-last',{});
+    var nDone=les.filter(function(_,i){return dn.indexOf(i)>=0}).length,mins=les.reduce(function(a,l){return a+l.min},0);
+    var resume=last.c===id?last.n:les.findIndex(function(_,i){return dn.indexOf(i)<0});
+    var all=nDone===les.length;if(resume<0||resume==null)resume=0;
+    var go=all?'Read it again':nDone||last.c===id?'Continue · Lesson '+(resume+1):'Start';
+    var nx=CH[ORDER[ORDER.indexOf(id)+1]];
+    course.style.setProperty('--tc',c.tile);course.style.setProperty('--c',accent(d));
+    course.innerHTML='<a class="cback" href="index.html#learn">'+ICON.l.replace('<svg','<svg width="18" height="18"')+'Learn</a>'+
+     '<div class="cwrap"><div class="cside"><div class="chero"><span class="cemo">'+c.emoji+'</span>'+(all?'<span class="cdone">✓ Done</span>':'')+'</div>'+
+     '<div class="ceye">Chapter '+esc(c.num)+' · '+esc(c.group)+'</div><h1 class="ctitle">'+esc(c.title)+'</h1><p class="cdesc">'+esc(c.desc)+'</p>'+
+     '<div class="cfacts"><span>'+les.length+' lessons</span><span>'+mins+' min</span>'+(nDone?'<span>'+nDone+' done</span>':'')+'</div>'+
+     (nDone?'<div class="cbar"><i style="width:'+(nDone/les.length*100)+'%"></i></div>':'')+
+     '<a class="cgo" href="#'+id+'/'+(all?1:resume+1)+'">'+ICON.play+esc(go)+'</a></div>'+
+     '<div><div class="clab">Lessons</div><ol class="clist">'+les.map(function(l,i){var t=title(l.t),ok=dn.indexOf(i)>=0;
+       return '<li><a href="#'+id+'/'+(i+1)+'" class="'+(ok?'done':'')+(i===resume&&!all?' here':'')+'"><span class="lth">'+(t.e||i+1)+'</span><span class="lt">'+esc(t.t)+'<small>'+(i===resume&&!all&&nDone?'Up next · ':'')+l.min+' min</small></span><span class="lst" aria-label="'+(ok?'Done':'Not done')+'">✓</span></a></li>'}).join('')+'</ol>'+
+     (nx?'<a class="cnext" href="#'+nx.id+'" style="--ntc:'+nx.tile+'"><span class="ne">'+nx.emoji+'</span><span><small>Next chapter</small><b>'+esc(nx.short)+'</b></span><span class="ar">›</span></a>':'')+
+     '</div></div>';
+    document.title=c.short+' · Learn';
+  }
+
+  var cur=null;
+  function showLesson(id,n,spot){
+    var c=CH[id],d=document.getElementById(id),list=L[id];if(!list||!list[n])return showCourse(id);
+    [].forEach.call(document.querySelectorAll('details.sec.cur'),function(x){x.classList.remove('cur')});
+    d.classList.add('cur');if(!d.open)d.open=true;
+    list.forEach(function(x,i){x.classList.toggle('on',i===n)});
+    list[n].querySelector('.leye').textContent='Lesson '+(n+1)+' of '+list.length+' · '+c.lessons[n].min+' min';
+    var a=accent(d);top.style.setProperty('--c',a);
+    top.innerHTML='<div class="in"><a class="px" href="#'+id+'" aria-label="Close lesson">'+ICON.x+'</a><div class="segs" aria-hidden="true">'+list.map(function(_,i){return '<i'+(i<=n?' class="on"':'')+'></i>'}).join('')+'</div><span class="pcount">'+(n+1)+' / '+list.length+'</span></div>';
+    var last=n===list.length-1;
+    bot.innerHTML='<div class="in"><button class="pb back" type="button" aria-label="Previous lesson"'+(n?'':' disabled')+'>'+ICON.l+'</button><button class="pb next" type="button">'+(last?'Finish chapter ✓':'Next'+ICON.r)+'</button></div>';
+    bot.querySelector('.back').onclick=function(){if(n)go('#'+id+'/'+n)};
+    bot.querySelector('.next').onclick=function(){markDone(id,n);if(last){save('sr-last',{});go('#'+id)}else{save('sr-last',{c:id,n:n+1});go('#'+id+'/'+(n+2))}};
+    save('sr-last',{c:id,n:n});cur={id:id,n:n};
+    document.title=c.short+' · Lesson '+(n+1);
+    if(spot){var el=document.getElementById(spot);if(el)requestAnimationFrame(function(){el.scrollIntoView({block:'start'});scrollBy(0,-90)});else scrollTo(0,0)}else scrollTo(0,0);
+  }
+
+  function go(h){if(location.hash===h)route();else location.hash=h}
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^([\w-]+)\/(\d+)$/),cls='';cur=null;
+    if(m&&CH[m[1]]){cls='cm cm-lesson';showLesson(m[1],+m[2]-1)}
+    else if(CH[h]){cls='cm cm-course';showCourse(h);scrollTo(0,0)}
+    else if(!h||h==='contents'){location.replace('index.html#learn');return}
+    else if(h==='pick'||(document.getElementById(h)&&document.getElementById(h).closest('#pick'))){cls='cm cm-cards';var pk=document.getElementById('pick');pk.open=true;
+      course.style.setProperty('--c','#f39276');course.innerHTML='<a class="cback" href="index.html#learn">'+ICON.l.replace('<svg','<svg width="18" height="18"')+'Learn</a>';
+      document.title='Cue cards · Learn';var t=h!=='pick'&&document.getElementById(h);var sc=function(){if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)};sc();setTimeout(sc,80)}
+    else{var el=document.getElementById(h),sec=el&&el.closest&&el.closest('details.sec'),les=el&&el.closest&&el.closest('.lesson');
+      if(sec&&les&&CH[sec.id]){cls='cm cm-lesson';showLesson(sec.id,L[sec.id].indexOf(les),h)}}
+    document.body.className=document.body.className.replace(/\bcm(-\w+)?\b/g,'').trim()+(cls?' '+cls:'');
+  }
+  /* catch in-book links before the old script does, so they open as lessons */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');
+    var id=h.slice(1).split('/')[0];if(CH[id]||(document.getElementById(id)&&document.getElementById(id).closest('.lesson'))||h==='#contents'||h==='#pick'){e.preventDefault();e.stopPropagation();go(h)}},true);
+  addEventListener('hashchange',route);
+  addEventListener('keydown',function(e){if(!cur||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.key==='ArrowRight'){e.preventDefault();bot.querySelector('.next').click()}
+    else if(e.key==='ArrowLeft'&&cur.n){e.preventDefault();go('#'+cur.id+'/'+cur.n)}
+    else if(e.key==='Escape'){go('#'+cur.id)}});
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  route();
+})();
+</script><!--END-COURSE-->
 <script src="appbar.js"></script>
 </body></html>
