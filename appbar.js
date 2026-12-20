@@ -10,7 +10,7 @@ const I={poster:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 
 learn:'<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/><path d="M9 7h5"/>',
 breathe:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/>',
 tools:'<path d="M7 17a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.5 11 3 3 0 0 1 18 17z"/><path d="M12 21v-5M9.5 18.5 12 16l2.5 2.5"/>'};
-const T=[['poster','Poster','poster.html'],['learn','Learn','index.html#learn'],['breathe','Breathe','index.html#breathe'],['tools','Tools','index.html#tools']];
+const T=[['tools','Tools','index.html#tools'],['learn','Learn','index.html#learn'],['breathe','Breathe','index.html#breathe'],['poster','Poster','poster.html']];
 const page=location.pathname.split('/').pop();
 const lit=page.startsWith('poster')?'poster':page==='reset.html'?'breathe':'learn';
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
