@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Poster v3 (12/19/26): built by poster_v3.py from poster_pre_tiles.html.
+/* Poster v4 (12/19/26): built by poster_v4.py (reference-sheet look; v3 backup = poster_pre_v4.html) from poster_pre_tiles.html.
    Level 1 = outline (4 sections, 15 one-line rows, same look as Tools). Level 2 = tap a row -> sheet. */
 
 /* The Poster tab as an app screen (12/18/26). Same tokens, font, top bar and tab bar as index.html.
@@ -50,90 +50,88 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
 
 
-.wrap{max-width:1000px}
-h1{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.015em}
-.head{padding-top:clamp(22px,3vw,36px)}
-.sub{color:var(--mute);margin:0;max-width:60ch}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--card)}
-.jump a i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-section.sec{padding-top:clamp(26px,4vw,40px);scroll-margin-top:70px}
-.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.sh h2{font-size:clamp(21px,2.8vw,26px);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.sh h2 i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
-.sh span{color:var(--mute);font-size:14.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
-.row{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;transition:transform .15s,border-color .15s}
-.row:hover{transform:translateY(-2px);border-color:var(--c)}
-.row b{font-size:17px;font-weight:600;line-height:1.25}
-.row small{display:flex;gap:8px;align-items:baseline;font-size:14.5px;color:var(--mute);line-height:1.35}
-.row small i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-1px)}
-.row.first{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--card))}
-.row.first small{color:var(--ink)}
-
-.rows{margin-top:clamp(28px,4vw,44px);border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
-.rows>a,.rows>details>summary{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 18px;min-height:56px;text-decoration:none;font-weight:600;cursor:pointer;list-style:none}
-.rows>details>summary::-webkit-details-marker{display:none}
-.rows>*+*{border-top:1px solid var(--line)}
-.rows a:hover,.rows summary:hover{background:color-mix(in srgb,var(--acc) 7%,var(--card))}
-.rows .sub{color:var(--mute);font-weight:400;font-size:14px}
-.chev{color:var(--mute);font-size:20px;line-height:1;transition:transform .2s}
-details[open] .chev{transform:rotate(90deg)}
-.dd{padding:0 18px 16px;color:var(--mute);font-size:14.5px;line-height:1.6}
-.dd b{color:var(--ink);font-weight:600}
-.truths{margin:18px 0 0;text-align:center;color:var(--mute);font-size:15px}
-.truths b{color:var(--ink);font-weight:600}
-
-.rows{margin-top:clamp(30px,4vw,44px)}
+.wrap{max-width:1040px}
+/* v4 (12/19/26): reference-sheet look. Research: whitespace groups, not boxes (NN/g, MIT 6.813);
+   hierarchy from size/weight/space, max 2 heading levels (Butterick); left-aligned grid (Swiss);
+   one style per axis, no dots/chips/card grid (AI-look tells). Serif = same Georgia as Learn. */
+.serif{font-family:Georgia,"Times New Roman",serif}
+.head{padding-top:clamp(26px,4vw,48px)}
+h1{font:400 clamp(34px,5vw,52px)/1.02 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 14px;max-width:52ch;font-size:16px}
+.cols{display:grid;grid-template-columns:1fr;column-gap:56px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+section.sec{padding-top:clamp(26px,3.5vw,38px);scroll-margin-top:70px}
+.sh{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;margin:0 0 6px}
+.sh .n{grid-row:span 2;font:400 44px/0.9 Georgia,"Times New Roman",serif;color:var(--c)}
+.sh h2{font:400 25px/1.15 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+.sh p{margin:2px 0 0;color:var(--mute);font-size:14.5px}
+.list{margin-top:10px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 16px;column-gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px 14px;border-radius:0}
+.row b{font-size:16.5px;font-weight:600;line-height:1.3}
+.row small{grid-column:1;display:block;margin-top:3px;font-size:15px;color:var(--mute);line-height:1.4}
+.row .ch{grid-row:1/span 2;grid-column:2;align-self:center;color:var(--mute);font-size:20px;line-height:1}
+.row:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.row:hover .ch{color:var(--ink)}
+.foot{margin-top:clamp(34px,5vw,56px);padding-top:18px;border-top:1px solid var(--line);display:grid;gap:22px}
+@media(min-width:900px){.foot{grid-template-columns:1fr 1fr;column-gap:56px}}
+.truths{margin:0;font:italic 400 19px/1.45 Georgia,"Times New Roman",serif;color:var(--ink)}
+.truths b{font-weight:400}
+.links{display:flex;flex-direction:column}
+.links a,.links summary{display:flex;justify-content:space-between;gap:12px;padding:10px 0;min-height:44px;align-items:center;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);cursor:pointer;list-style:none}
+.links summary::-webkit-details-marker{display:none}
+.links .s{color:var(--mute);font-weight:400;font-size:14px}
+.links .chev{color:var(--mute)}
+.links .dd{padding:10px 0 14px;color:var(--mute);font-size:14px;line-height:1.6}
+.links .dd b{color:var(--ink);font-weight:600}
 /* level 2: the sheet */
-dialog{border:0;padding:0;margin:auto;width:min(640px,100%);max-height:min(86vh,900px);border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
-@media(max-width:640px){dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:92vh;border-radius:26px 26px 0 0}}
+dialog{border:0;padding:0;margin:auto;width:min(620px,100%);max-height:min(86vh,900px);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid var(--line)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+@media(max-width:640px){dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:92vh;border-radius:18px 18px 0 0}}
 .sheet{display:flex;flex-direction:column;max-height:inherit}
-.stop{display:flex;align-items:center;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
-.stop i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.stop{display:flex;align-items:flex-start;gap:12px;padding:22px 22px 14px}
 .stop .t{flex:1}
-.stop .t b{display:block;font-size:20px;line-height:1.2}
-.stop .t small{color:var(--mute);font-size:13.5px}
-.x{border:0;background:var(--card);width:40px;height:40px;border-radius:50%;font-size:20px;line-height:1;color:var(--mute);flex:none}
-.sbody{overflow:auto;padding:16px 20px 22px;--c:var(--cc)}
-.sfoot{display:flex;justify-content:space-between;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.sfoot button{border:0;background:none;color:var(--mute);font-weight:600;min-height:44px;padding:0 6px;font-size:15px}
-.sfoot button b{color:var(--ink)}
+.stop .t small{display:block;color:var(--c);font-size:13px;font-weight:600;margin-bottom:4px}
+.stop .t b{display:block;font:400 26px/1.15 Georgia,"Times New Roman",serif}
+.x{border:0;background:none;width:44px;height:44px;margin:-8px -10px 0 0;font-size:26px;line-height:1;color:var(--mute);flex:none}
+.sbody{overflow:auto;padding:4px 22px 22px;--c:var(--cc)}
+.sfoot{display:flex;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.sfoot button{border:0;background:none;color:var(--mute);min-height:44px;padding:0 6px;font-size:14.5px}
+.sfoot button b{color:var(--ink);font-weight:600}
 #shP{text-align:left}#shN{text-align:right}
 .sbody:focus{outline:none}
 .sfoot button[hidden]{display:block;visibility:hidden}
 /* topic content inside the sheet */
 .tips{list-style:none;margin:0;padding:0}
-.tips li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:8px 0;font-size:16.5px;line-height:1.45}
-.tips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin:9px 0 0 10px}
+.tips li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 0;font-size:16.5px;line-height:1.45;border-bottom:1px solid var(--line)}
+.tips li:last-child{border-bottom:0}
+.tips li::before{content:"–";color:var(--mute)}
 ol.tips{counter-reset:n}
-ol.tips li::before{counter-increment:n;content:counter(n);width:26px;height:26px;margin:0;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--c);color:#fff}
-.tips li.y::before{content:"✓";width:26px;height:26px;margin:0;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
-.tips li.x::before{content:"✕";width:26px;height:26px;margin:0;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+ol.tips li::before{counter-increment:n;content:counter(n);font:400 20px/1.15 Georgia,"Times New Roman",serif;color:var(--c)}
+.tips li.y::before{content:"✓";color:var(--good);font-weight:700}
+.tips li.x::before{content:"✕";color:var(--bad);font-weight:700}
 .tips li.cut{color:var(--bad)}
 .tips b{font-weight:600}
 .tips q{font-style:italic;quotes:"\201C" "\201D"}
 .src{color:var(--mute);font-size:12.5px;white-space:nowrap}
 .src::before{content:" · "}
-.aside{margin:10px 0 0 40px;color:var(--mute);font-size:15px}
-.lab{margin:14px 0 2px 40px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.vs{display:flex;flex-direction:column;gap:4px;margin:12px 0 0 40px;font-size:15.5px}
+.aside{margin:12px 0 0 34px;color:var(--mute);font-size:15px}
+.lab{margin:16px 0 2px 34px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.vs{display:flex;flex-direction:column;gap:4px;margin:12px 0 0 34px;font-size:15.5px}
 .vs .no{color:var(--bad)}.vs .yes{color:var(--good)}
 .vs b{font-weight:600}
-.quote{margin:14px 0 0 40px;padding-left:14px;border-left:3px solid var(--c);font-size:17px;line-height:1.4;font-weight:600}
+.quote{margin:16px 0 0 34px;padding-left:14px;border-left:2px solid var(--c);font:italic 400 18px/1.4 Georgia,"Times New Roman",serif}
 .quote cite{display:block;font-style:normal;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
-.bar{display:grid;grid-template-columns:118px 1fr 40px;gap:10px;align-items:center;font-size:14.5px;margin:6px 0 0 40px}
-.bar i{display:block;height:10px;border-radius:99px;background:var(--c)}
+.bar{display:grid;grid-template-columns:118px 1fr 40px;gap:10px;align-items:center;font-size:14.5px;margin:6px 0 0 34px}
+.bar i{display:block;height:6px;border-radius:0;background:var(--c)}
 .bar i.lo{opacity:.45}
 .bar b{text-align:right;font-weight:700}
-.warnl{margin:12px 0 0 40px;font-size:14.5px;color:var(--warn)}
+.warnl{margin:12px 0 0 34px;font-size:14.5px;color:var(--warn)}
 .say{color:var(--c);font-weight:600}
-a.go{display:inline-flex;margin:10px 0 0 40px;font-weight:700;color:var(--c);text-decoration:none;min-height:44px;align-items:center}
+a.go{display:inline-flex;margin:10px 0 0 34px;font-weight:700;color:var(--c);text-decoration:none;min-height:44px;align-items:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 </style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797740384";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1797742175";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head>
 <body>
 
 <header class="top">
@@ -143,24 +141,17 @@ a.go{display:inline-flex;margin:10px 0 0 40px;font-weight:700;color:var(--c);tex
 <main>
 <div class="wrap head">
  <h1>The Shame Reset</h1>
- <p class="sub">The whole poster in 15 lines. Tap one to open it.</p>
- <div class="jump"><a href="#shame" style="--c:#e06a1f"><i aria-hidden="true"></i>Shame</a><a href="#watched" style="--c:#2f6fd6"><i aria-hidden="true"></i>Feeling watched</a><a href="#speaking" style="--c:#14897c"><i aria-hidden="true"></i>Speaking up</a><a href="#performing" style="--c:#c63c7e"><i aria-hidden="true"></i>Having to perform</a></div>
+ <p class="sub">Fifteen skills for shame and social fear, in four parts. Tap a skill to see its steps.</p>
 </div>
 <div class="wrap">
-<section class="sec" id="shame" style="--c:#e06a1f"><div class="sh"><h2><i aria-hidden="true"></i>Shame & old memories</h2><span>Spotlight onto what you can fix, today</span></div><div class="grid"><button type="button" class="row first" data-t="1"><b>A shame memory hits</b><small><i aria-hidden="true"></i>Name it, breathe, be kind, say the fact, go.</small></button><button type="button" class="row" data-t="3"><b>Why old memories flood in</b><small><i aria-hidden="true"></i>It's normal. Replaying feeds the loop.</small></button><button type="button" class="row" data-t="2"><b>What the Church says</b><small><i aria-hidden="true"></i>Remembering a sin doesn't mean it isn't forgiven.</small></button><button type="button" class="row" data-t="4"><b>The 12-step way: clear it once</b><small><i aria-hidden="true"></i>Clear it once. Done means done.</small></button></div></section><section class="sec" id="watched" style="--c:#2f6fd6"><div class="sh"><h2><i aria-hidden="true"></i>Feeling watched</h2><span>Spotlight onto the other person</span></div><div class="grid"><button type="button" class="row first" data-t="6"><b>In a conversation</b><small><i aria-hidden="true"></i>Flashlight on them, not on you.</small></button><button type="button" class="row" data-t="5"><b>Brain tricks that lie to you</b><small><i aria-hidden="true"></i>People notice you about half as much as you think.</small></button><button type="button" class="row" data-t="7"><b>A cringe memory hits</b><small><i aria-hidden="true"></i>Don't finish the replay.</small></button></div></section><section class="sec" id="speaking" style="--c:#14897c"><div class="sh"><h2><i aria-hidden="true"></i>Speaking up</h2><span>Spotlight onto the idea</span></div><div class="grid"><button type="button" class="row first" data-t="10"><b>Before you speak</b><small><i aria-hidden="true"></i>Sigh 3 times, then say "I'm excited."</small></button><button type="button" class="row" data-t="8"><b>Your 4 fears, answered</b><small><i aria-hidden="true"></i>"Not yet. Reps fix this."</small></button><button type="button" class="row" data-t="9"><b>Never "nothing to say"</b><small><i aria-hidden="true"></i>A follow-up question always counts.</small></button><button type="button" class="row" data-t="11"><b>While you talk</b><small><i aria-hidden="true"></i>Eyes out. Rescue lines if you blank.</small></button><button type="button" class="row" data-t="12"><b>After: check it, don't replay it</b><small><i aria-hidden="true"></i>Check the fear. Don't replay it.</small></button></div></section><section class="sec" id="performing" style="--c:#c63c7e"><div class="sh"><h2><i aria-hidden="true"></i>Having to perform</h2><span>Spotlight onto connecting</span></div><div class="grid"><button type="button" class="row first" data-t="14"><b>Drop the act</b><small><i aria-hidden="true"></i>Ask "How can I connect?", not "Do they like me?"</small></button><button type="button" class="row" data-t="13"><b>"I have to perform"</b><small><i aria-hidden="true"></i>Your flaws look brave to others, not weak.</small></button><button type="button" class="row" data-t="15"><b>The daily 3 minutes</b><small><i aria-hidden="true"></i>Breathe, name it, kind words, one small step.</small></button></div></section>
-<div class="rows">
- <a href="tel:8014223035"><span>BYU CAPS · free counseling<br><span class="sub">801-422-3035</span></span><span class="chev">›</span></a>
- <a href="poster-print.html"><span>Wall poster<br><span class="sub">All 15 on one printable page</span></span><span class="chev">›</span></a>
- <details><summary><span>Books and sources</span><span class="chev">›</span></summary>
-  <div class="dd"><b>Books:</b> The Mindful Self-Compassion Workbook (Neff &amp; Germer) · How to Be Yourself (Hendriksen) · Think Faster, Talk Smarter (Abrahams) · Forgiving Ourselves (Ulrich)<br><b>Research:</b> Gilovich 2000 · Savitsky 2001, 2003 · Boothby 2018 · Huang 2017 · Kross 2014 · Brooks 2014 · Jamieson 2012 · Balban 2023 · Dreisoerner 2021 · Clark &amp; Wells 1995 · Wells 1995 · Plasencia 2011 · Craske 2014 · Ebrahimi 2019 · Dannahy &amp; Stopa 2007 · Tangney 2014 · Leary 2007 · Breines &amp; Chen 2012 · Watkins 2012 · Bower 1981 · Berntsen 1996 · Dijk 2011 · Curran &amp; Hill 2019 · Collins &amp; Miller 1994 · Bruk 2018 · Butler 2003 · Mayo-Wilson 2014 · IOCDF · Abrahams · Brown 2010 · Neff · Harris (ACT)<br><b>Church:</b> Addiction Recovery Program 2023 · Runia 2025 · Uchtdorf 2007 · Packer 1995 · Wilcox 2011 · D&amp;C 58</div></details>
-</div>
-<p class="truths"><b>Remembering ≠ unforgiven.</b> Handled = handled. Nervous ≠ bad at it. Real &gt; perfect.</p>
+<div class="cols"><section class="sec" id="shame" style="--c:#e06a1f"><div class="sh"><span class="n" aria-hidden="true">1</span><h2>Shame & old memories</h2><p>Spotlight onto what you can fix, today</p></div><div class="list"><button type="button" class="row" data-t="1"><b>A shame memory hits</b><small>Name it, breathe, be kind, say the fact, go.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="3"><b>Why old memories flood in</b><small>It's normal. Replaying feeds the loop.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="2"><b>What the Church says</b><small>Remembering a sin doesn't mean it isn't forgiven.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="4"><b>The 12-step way: clear it once</b><small>Write it, say it, make it right. Once.</small><span class="ch" aria-hidden="true">›</span></button></div></section><section class="sec" id="watched" style="--c:#2f6fd6"><div class="sh"><span class="n" aria-hidden="true">2</span><h2>Feeling watched</h2><p>Spotlight onto the other person</p></div><div class="list"><button type="button" class="row" data-t="6"><b>In a conversation</b><small>Flashlight on them, not on you.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="5"><b>Brain tricks that lie to you</b><small>People notice you about half as much as you think.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="7"><b>A cringe memory hits</b><small>Don't finish the replay.</small><span class="ch" aria-hidden="true">›</span></button></div></section><section class="sec" id="speaking" style="--c:#14897c"><div class="sh"><span class="n" aria-hidden="true">3</span><h2>Speaking up</h2><p>Spotlight onto the idea</p></div><div class="list"><button type="button" class="row" data-t="10"><b>Before you speak</b><small>Sigh 3 times, then say "I'm excited."</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="8"><b>Your 4 fears, answered</b><small>"Not yet. Reps fix this."</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="9"><b>Never "nothing to say"</b><small>A follow-up question always counts.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="11"><b>While you talk</b><small>Eyes out. Rescue lines if you blank.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="12"><b>After: check it, don't replay it</b><small>Did the fear come true? Then go one step harder.</small><span class="ch" aria-hidden="true">›</span></button></div></section><section class="sec" id="performing" style="--c:#c63c7e"><div class="sh"><span class="n" aria-hidden="true">4</span><h2>Having to perform</h2><p>Spotlight onto connecting</p></div><div class="list"><button type="button" class="row" data-t="14"><b>Drop the act</b><small>Ask "How can I connect?", not "Do they like me?"</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="13"><b>"I have to perform"</b><small>Your flaws look brave to others, not weak.</small><span class="ch" aria-hidden="true">›</span></button><button type="button" class="row" data-t="15"><b>The daily 3 minutes</b><small>Breathe, name it, kind words, one small step.</small><span class="ch" aria-hidden="true">›</span></button></div></section></div>
+<div class="foot"><p class="truths">Remembering a sin doesn’t mean it isn’t forgiven. Handled means handled. Nervous doesn’t mean bad at it. Real beats perfect.</p><div class="links"><a href="tel:8014223035"><span>BYU CAPS, free counseling <span class="s">801-422-3035</span></span><span class="chev">›</span></a><a href="poster-print.html"><span>Print the wall poster</span><span class="chev">›</span></a><details><summary><span>Books and sources</span><span class="chev">›</span></summary><div class="dd"><b>Books:</b> The Mindful Self-Compassion Workbook (Neff &amp; Germer) · How to Be Yourself (Hendriksen) · Think Faster, Talk Smarter (Abrahams) · Forgiving Ourselves (Ulrich)<br><b>Research:</b> Gilovich 2000 · Savitsky 2001, 2003 · Boothby 2018 · Huang 2017 · Kross 2014 · Brooks 2014 · Jamieson 2012 · Balban 2023 · Dreisoerner 2021 · Clark &amp; Wells 1995 · Wells 1995 · Plasencia 2011 · Craske 2014 · Ebrahimi 2019 · Dannahy &amp; Stopa 2007 · Tangney 2014 · Leary 2007 · Breines &amp; Chen 2012 · Watkins 2012 · Bower 1981 · Berntsen 1996 · Dijk 2011 · Curran &amp; Hill 2019 · Collins &amp; Miller 1994 · Bruk 2018 · Butler 2003 · Mayo-Wilson 2014 · IOCDF · Abrahams · Brown 2010 · Neff · Harris (ACT)<br><b>Church:</b> Addiction Recovery Program 2023 · Runia 2025 · Uchtdorf 2007 · Packer 1995 · Wilcox 2011 · D&amp;C 58</div></details></div></div>
 </div>
 </main>
 
 <dialog id="sh" aria-labelledby="shT">
  <div class="sheet">
-  <div class="stop"><i aria-hidden="true"></i><div class="t"><b id="shT"></b><small id="shS"></small></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="stop"><div class="t"><small id="shS"></small><b id="shT"></b></div><button class="x" type="button" data-close aria-label="Close">×</button></div>
   <div class="sbody" id="shB" tabindex="-1"></div>
   <div class="sfoot"><button type="button" id="shP">‹ <b></b></button><button type="button" id="shN"><b></b> ›</button></div>
  </div>
@@ -328,10 +319,6 @@ a.go{display:inline-flex;margin:10px 0 0 40px;font-weight:700;color:var(--c);tex
   });
   document.getElementById('shP').addEventListener('click',function(){if(ORDER[cur-1])open(ORDER[cur-1])});
   document.getElementById('shN').addEventListener('click',function(){if(ORDER[cur+1])open(ORDER[cur+1])});
-  document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(e){
-    e.preventDefault();var s=document.querySelector(a.getAttribute('href'));
-    scrollTo({top:s.getBoundingClientRect().top+scrollY-64,behavior:'smooth'});
-  })});
   try{history.scrollRestoration='manual'}catch(e){}
   scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)});
 })();
