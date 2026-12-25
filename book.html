@@ -5,15 +5,15 @@
 .pickd>summary span{font-weight:500;font-size:13px;color:var(--mf);margin-left:6px}
 .pickd>.deck{padding:0 14px 16px;margin-top:0}
 
-</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1798057468";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head><body>
+</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mental Health"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="robots" content="noindex,nofollow"><script id="autoupdate">(function(){const mine="1798177275";let busy=false;async function check(){const q=new URLSearchParams(location.search);if(busy)return;busy=true;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const n=r.ok?(await r.text()).trim():"";if(/^[0-9]+$/.test(n)&&+n>+mine&&q.get("v")!==n){q.set("v",n);location.replace(location.pathname+"?"+q+location.hash);return}}catch(e){}busy=false}check();addEventListener("pageshow",e=>{if(e.persisted)check()});document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();</script></head><body>
 <title>The Shame Reset</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Split layout: every section is bullets on the left and an infographic on the right. Built on the SPAN 325 cheat sheet base (white page, black part headers with pill tags). Color lives in the pictures, not the text. */
 :root{--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--r:12px;
 --bg:#ffffff;--fg:#111827;--card:#f8fafc;--muted:#f1f5f9;--mf:#64748b;--line:#dfe3e8;
---shame:#ea580c;--awk:#2563eb;--spk:#0d9488;--day:#7c3aed;--ok:#16a34a;--bad:#dc2626;--amber:#d97706;--pink:#db2777;--dawn:#0284c7;--brain:#4f46e5;--regret:#78716c;--dep:#4b6584;--norm:#4d7c0f;--work:#9f1239}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0c0d0f;--fg:#f3f4f6;--card:#16171a;--muted:#202227;--mf:#9ca3af;--line:#2e3138;--shame:#fb923c;--awk:#60a5fa;--spk:#2dd4bf;--day:#a78bfa;--ok:#4ade80;--bad:#f87171;--amber:#fbbf24;--pink:#f472b6;--dawn:#38bdf8;--brain:#a5b4fc;--regret:#d6d3d1;--dep:#9fb3cf;--norm:#a3e635;--work:#fda4af;color-scheme:dark}}
+--shame:#ea580c;--awk:#2563eb;--spk:#0d9488;--day:#7c3aed;--ok:#16a34a;--bad:#dc2626;--amber:#d97706;--pink:#db2777;--dawn:#0284c7;--brain:#4f46e5;--regret:#78716c;--dep:#4b6584;--norm:#4d7c0f;--work:#9f1239/*NEW*/;--voice:#9333ea;--smart:#15803d;--spiral:#0e7490;--embar:#a16207/*/NEW*/}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0c0d0f;--fg:#f3f4f6;--card:#16171a;--muted:#202227;--mf:#9ca3af;--line:#2e3138;--shame:#fb923c;--awk:#60a5fa;--spk:#2dd4bf;--day:#a78bfa;--ok:#4ade80;--bad:#f87171;--amber:#fbbf24;--pink:#f472b6;--dawn:#38bdf8;--brain:#a5b4fc;--regret:#d6d3d1;--dep:#9fb3cf;--norm:#a3e635;--work:#fda4af/*NEW*/;--voice:#d8b4fe;--smart:#86efac;--spiral:#67e8f9;--embar:#fde047/*/NEW*/;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c0d0f;--fg:#f3f4f6;--card:#16171a;--muted:#202227;--mf:#9ca3af;--line:#2e3138;--shame:#fb923c;--awk:#60a5fa;--spk:#2dd4bf;--day:#a78bfa;--ok:#4ade80;--bad:#f87171;--amber:#fbbf24;--pink:#f472b6;--dawn:#38bdf8;--brain:#a5b4fc;--regret:#d6d3d1;--dep:#9fb3cf;--norm:#a3e635;--work:#fda4af;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--fg)}
@@ -400,7 +400,7 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
 <header class="cover"><div class="cv-k">A pocket book for hard feelings</div><h1>The Shame Reset</h1><p class="cv-s">13 chapters in 6 parts. Every fact and quote has a real source. Read it front to back, or jump to the chapter you need today.</p><div class="cv-b"><a class="cvb main" href="#sos">Start reading · Chapter 1 →</a><a class="cvb" href="#contents">📖 Contents</a><a class="cvb" href="#pick">📇 Cue cards</a></div></header>
 
 <section class="contents" id="contents">
-<div class="ct-h"><b>📖 Contents</b><small>Tap a chapter to open it. A ✓ means you've opened it before.</small><span class="prog"><span class="bar"><i id="progbar"></i></span><span id="progtxt">0 of 13 opened</span></span></div>
+<div class="ct-h"><b>📖 Contents</b><small>Tap a chapter to open it. A ✓ means you've opened it before.</small><span class="prog"><span class="bar"><i id="progbar"></i></span><span id="progtxt">0 of 17 opened</span></span></div>
 <div class="ct-grid">
 <div class="ct-part"><div class="ct-pl"><span>Part 1</span>🆘 Right now</div>
 <a class="ct-ch" href="#sos" data-ch="sos" style="--c:var(--bad)"><span class="n">1</span><span class="e">🆘</span><span class="t"><b>Calm down fast</b><small>Use this first, for any bad feeling. Works in 30 seconds to 10 minutes.</small></span><span class="ck" aria-hidden="true">✓</span></a>
@@ -427,7 +427,13 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
 <div class="ct-part"><div class="ct-pl"><span>Part 6</span>🧘 Good days</div>
 <a class="ct-ch" href="#daily" data-ch="daily" style="--c:var(--day)"><span class="n">13</span><span class="e">🧘</span><span class="t"><b>5 minutes a day, on good days</b><small>Practice on good days, so the tools work on bad ones.</small></span><span class="ck" aria-hidden="true">✓</span></a>
 </div>
-<div class="ct-part"><div class="ct-pl"><span>Back of the book</span>🔬 The research</div>
+<!--NEW--><div class="ct-part"><div class="ct-pl"><span>Part 7</span>🪨 Taking the weight off</div>
+<a class="ct-ch" href="#voice" data-ch="voice" style="--c:var(--voice)"><span class="n">14</span><span class="e">🗣️</span><span class="t"><b>"I'm not good enough."</b><small>The voice in your head that says you don't measure up.</small></span><span class="ck" aria-hidden="true">✓</span></a>
+<a class="ct-ch" href="#smart" data-ch="smart" style="--c:var(--smart)"><span class="n">15</span><span class="e">🎓</span><span class="t"><b>"I'm not smart."</b><small>Feeling less smart than everyone around you at school.</small></span><span class="ck" aria-hidden="true">✓</span></a>
+<a class="ct-ch" href="#spiral" data-ch="spiral" style="--c:var(--spiral)"><span class="n">16</span><span class="e">🌀</span><span class="t"><b>When I spiral</b><small>One bad thought turns into twenty, and you can't stop.</small></span><span class="ck" aria-hidden="true">✓</span></a>
+<a class="ct-ch" href="#embar" data-ch="embar" style="--c:var(--embar)"><span class="n">17</span><span class="e">😳</span><span class="t"><b>Embarrassed around people</b><small>Getting embarrassed easily, blushing, feeling exposed.</small></span><span class="ck" aria-hidden="true">✓</span></a>
+</div>
+<!--/NEW--><div class="ct-part"><div class="ct-pl"><span>Back of the book</span>🔬 The research</div>
 <a class="ct-ch" href="#science" data-ch="science" style="--c:#475569"><span class="n">A</span><span class="e">🔬</span><span class="t"><b>How sure is all this?</b><small>How sure each finding is, traps, and every word explained.</small></span><span class="ck" aria-hidden="true">✓</span></a>
 </div>
 </div></section>
@@ -529,7 +535,32 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
   <details class="cc-more"><summary>More: fast steps + sources ▾</summary><p class="cm-l">⚡ Fast steps</p><ol><li><b>Breathe:</b> one slow breath out</li><li><b>Own it:</b> <i>"I got ___ wrong. I'm fixing it by ___."</i></li><li><b>Learn:</b> <i>"Next time, I will ___."</i></li><li><b>Flush it:</b> do the hand motion</li><li><b>Go:</b> next task, eyes out</li></ol><p class="cm-l">📚 Where these cues come from</p><ul><li><a href="https://www.kpbs.org/news/health/2026/10/03/a-hot-tip-to-battle-performance-anxiety-pretend-flush-a-mistake-down-the-toilet" target="_blank" rel="noopener">Cindra Kamphoff, NPR Life Kit</a></li><li><a href="https://www.theartofcoachingvolleyball.com/wp-content/uploads/2023/03/PCA_FlushPark_MistakeRitual.pdf" target="_blank" rel="noopener">Positive Coaching Alliance, mistake ritual</a></li><li><a href="https://www.apa.org/news/podcasts/speaking-of-psychology/seeking-perfectionism" target="_blank" rel="noopener">Thomas Curran, APA podcast</a></li><li><a href="https://doi.org/10.1037/pspi0000204" target="_blank" rel="noopener">Moon, Gan &amp; Critcher 2020, 8 studies</a></li><li><a href="https://cci.health.wa.gov.au/News/Caring-Less-About-Your-Looks-New-Workbook-Now-Available" target="_blank" rel="noopener">CCI, Caring Less About Your Looks</a></li></ul></details>
   <a class="cc-go" href="#work">Open the full chapter →</a>
 </div>
- <div class="dk-g">🧘 ON GOOD DAYS</div>
+<!--NEW--> <div class="dk-g">🪨 TAKING THE WEIGHT OFF</div>
+<div class="cc" style="--c:var(--voice)">
+  <a class="cc-h" href="#voice"><span class="e">🗣️</span><span class="cc-t"><b>The voice in my head</b><small>"I'm not good enough."</small></span></a>
+  <div class="cc-cues"><span>"I'm having the thought that I'm not good enough."<em>Russ Harris, ACT therapy</em></span><span>"Everyone makes mistakes sometimes."<em>Kristin Neff</em></span><span>"If we sin, we are less worthy, but we are never worth less!"<em>Sister Joy D. Jones, October 2017</em></span></div>
+  <details class="cc-more"><summary>More: fast steps + sources ▾</summary><p class="cm-l">⚡ Fast steps</p><ol><li><b>Notice:</b> "There's the critic again."</li><li><b>Say:</b> "I'm having the thought that I'm not good enough."</li><li><b>Name it:</b> "This is shame" or "This is fear."</li><li><b>Use your name:</b> "Jacob, everyone makes mistakes."</li><li><b>Do one thing</b> you care about, right now</li></ol><p class="cm-l">📚 Where these cues come from</p><ul><li><a href="https://www.actmindfully.com.au/upimages/Function_Versus_Form_in_Thoughts.pdf" target="_blank" rel="noopener">Russ Harris, "I'm having the thought that"</a></li><li><a href="https://self-compassion.org/blog/how-to-stop-being-so-hard-on-yourself/" target="_blank" rel="noopener">Kristin Neff, how to stop being so hard on yourself</a></li><li><a href="https://www.churchofjesuschrist.org/study/general-conference/2017/10/value-beyond-measure?lang=eng" target="_blank" rel="noopener">Sister Joy D. Jones, "Value Beyond Measure," Oct 2017</a></li></ul></details>
+  <a class="cc-go" href="#voice">Open the full chapter →</a>
+</div>
+<div class="cc" style="--c:var(--smart)">
+  <a class="cc-h" href="#smart"><span class="e">🎓</span><span class="cc-t"><b>Feeling less smart</b><small>"I'm not smart."</small></span></a>
+  <div class="cc-cues"><span>"He only compares me with old me."<em>J.B. Haws, BYU</em></span><span>"The power of yet."<em>Carol Dweck, TED</em></span><span>"He doesn't measure our talents or our looks"<em>Elder Holland, April 2002</em></span></div>
+  <details class="cc-more"><summary>More: fast steps + sources ▾</summary><p class="cm-l">⚡ Fast steps</p><ol><li><b>Notice:</b> "I'm comparing up again."</li><li><b>Ask:</b> "Compared to old me, what can I do now?"</li><li><b>Quiz:</b> close the book, recall one thing</li><li><b>Say:</b> "Not yet. I'm on a learning curve."</li><li><b>Tonight:</b> write down one small win</li></ol><p class="cm-l">📚 Where these cues come from</p><ul><li><a href="https://www.churchofjesuschrist.org/study/ya-weekly/2025/06/wrestling-with-comparisons?lang=eng" target="_blank" rel="noopener">J.B. Haws, "Wrestling with comparisons," YA Weekly 2025</a></li><li><a href="https://www.ted.com/talks/carol_dweck_the_power_of_believing_that_you_can_improve/transcript" target="_blank" rel="noopener">Carol Dweck, TED talk transcript</a></li><li><a href="https://www.churchofjesuschrist.org/study/general-conference/2002/04/the-other-prodigal?lang=eng" target="_blank" rel="noopener">Elder Holland, "The Other Prodigal," April 2002</a></li></ul></details>
+  <a class="cc-go" href="#smart">Open the full chapter →</a>
+</div>
+<div class="cc" style="--c:var(--spiral)">
+  <a class="cc-h" href="#spiral"><span class="e">🌀</span><span class="cc-t"><b>Spiraling</b><small>"I can't stop thinking about it."</small></span></a>
+  <div class="cc-cues"><span>"This is a loop, not a plan."<em>Spot it early, Ethan Kross</em></span><span>"All right, Jacob, you could do this."<em>Ethan Kross, with your name</em></span><span>"This feeling is only temporary."<em>Harvard Health</em></span><span>"Come unto me… and I will give you rest."<em>Matthew 11:28</em></span></div>
+  <details class="cc-more"><summary>More: fast steps + sources ▾</summary><p class="cm-l">⚡ Fast steps</p><ol><li><b>Notice:</b> "This is the same thought again."</li><li><b>Your name:</b> "Jacob, what's one next step?"</li><li><b>Swap:</b> "why?" for "what happened, and what now?"</li><li><b>Move:</b> walk 10 minutes, outside if you can</li><li><b>Park it:</b> write one line for worry time</li></ol><p class="cm-l">📚 Where these cues come from</p><ul><li><a href="https://nautil.us/how-to-quiet-your-mind-chatter-238149/" target="_blank" rel="noopener">Ethan Kross, Nautilus interview</a></li><li><a href="https://www.harvardhealth.org/mind-and-mood/break-the-cycle" target="_blank" rel="noopener">Harvard Health, Break the cycle</a></li><li><a href="https://health.clevelandclinic.org/rumination-and-the-cycle-of-negative-thinking" target="_blank" rel="noopener">Cleveland Clinic, rumination</a></li><li><a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/11?lang=eng" target="_blank" rel="noopener">Matthew 11:28</a></li></ul></details>
+  <a class="cc-go" href="#spiral">Open the full chapter →</a>
+</div>
+<div class="cc" style="--c:var(--embar)">
+  <a class="cc-h" href="#embar"><span class="e">😳</span><span class="cc-t"><b>Embarrassed around people</b><small>"I'm so embarrassed."</small></span></a>
+  <div class="cc-cues"><span>"Know that if you become nervous, you'll probably be the only one to know."<em>Savitsky and Gilovich, Cornell 2003</em></span><span>"Embarrassment is a good thing, not something you should fight."<em>Matthew Feinberg, Berkeley 2011</em></span><span>"Embarrassment is like an ocean wave"<em>Dacher Keltner, Berkeley</em></span></div>
+  <details class="cc-more"><summary>More: fast steps + sources ▾</summary><p class="cm-l">⚡ Fast steps</p><ol><li><b>Name it:</b> "That's embarrassment. It passes."</li><li><b>Look up:</b> notice one thing about their face</li><li><b>Stay:</b> keep eye contact and keep talking</li><li><b>Small slip?</b> Smile or laugh, then carry on</li><li><b>After:</b> one kind sentence to yourself. No replay</li></ol><p class="cm-l">📚 Where these cues come from</p><ul><li><a href="https://web.archive.org/web/20120313180510/http://www.psych.cornell.edu/sec/pubPeople/tdg1/Savitsky%26Gilovich.03.pdf" target="_blank" rel="noopener">Savitsky &amp; Gilovich 2003, illusion of transparency</a></li><li><a href="https://news.berkeley.edu/2011/09/28/easily-embarrassed/" target="_blank" rel="noopener">Berkeley News, easily embarrassed people</a></li><li><a href="https://greatergood.berkeley.edu/article/item/born_to_blush" target="_blank" rel="noopener">Dacher Keltner, Born to Blush</a></li></ul></details>
+  <a class="cc-go" href="#embar">Open the full chapter →</a>
+</div>
+<!--/NEW--> <div class="dk-g">🧘 ON GOOD DAYS</div>
 <div class="cc" style="--c:var(--day)">
   <a class="cc-h" href="#daily"><span class="e">🧘</span><span class="cc-t"><b>Practice on good days</b><small></small></span></a>
   <div class="cc-cues"><span>Practice when calm.</span><span>5 minutes a day.</span><span>So it works when you need it.</span></div>
@@ -2696,12 +2727,340 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
   <p>If you miss a day, nothing resets. You can pick it back up the next day right where you left off.</p>
   <p>Your <a href="reset.html">Five Minute Reset</a> has a timer to walk you through the steps and a tracker to see your week.</p>
 </div>
-<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#work" style="--c:var(--work)"><small>← Ch 12</small>💼 Scared of messing up at work</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><a class="pg nx" href="#science" style="--c:#475569"><small>Appendix →</small>🔬 How sure is all this?</a></nav>
+<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#work" style="--c:var(--work)"><small>← Ch 12</small>💼 Scared of messing up at work</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><a class="pg nx" href="#voice" style="--c:var(--voice)"><small>Ch 14 →</small>🗣️ "I'm not good enough."</a></nav>
 <button class="closeb" type="button">▲ Close this part</button>
 </div>
 </details>
 
-<div class="grp book-part" id="grp-research"><span class="pk">Back of the book</span><span class="pe">🔬</span><b>The research</b><small>for when you want the details</small></div>
+<!--NEW--><div class="grp book-part" id="grp-weight"><span class="pk">Part 7</span><span class="pe">🪨</span><b>Taking the weight off</b><small>the voice, the spiral, and feeling small</small></div>
+<details class="sec" id="voice" style="--c:var(--voice)">
+<summary><div class="sh"><span class="si">🗣️</span><div class="st"><span class="chap">Chapter 14</span><b>"I'm not good enough."</b><small>For the voice that says you don't measure up, no matter what you do.</small><small class="sl">Sounds like: "Everyone else is better," "I don't measure up," "What's wrong with me?"</small><div class="toc"><span>Inside:</span> The voice is an old alarm, Hearing it is not obeying it, Kind is not soft, Don't fight it, don't feed it, Your worth is not a grade, Videos on the inner critic</div></div><span class="chev" aria-hidden="true">▾</span></div></summary>
+<div class="sb">
+<div class="part" data-e="🚨"><span class="tag">1</span><h2>The voice is an old alarm</h2></div>
+<div class="split" style="--c:var(--voice)">
+ <div class="txt">
+  <p class="lead">The voice that says "you're not good enough" is an alarm. It is not a judge.</p>
+  <p>Russ Harris, a doctor who teaches ACT therapy, says the human mind was built as a "Don't get killed" device. Long ago, getting kicked out of the group could mean death. So your brain keeps checking: am I as good as the others?</p>
+  <p>Paul Gilbert, who created compassion-focused therapy, says the critic is your threat system firing, while the calming system that should balance it is too weak.</p>
+  <p>Harris gives one more reason the alarm goes off so often today. You don't compare yourself to 30 people in a village anymore. You compare yourself to everyone, and even to a made-up perfect version of you. He writes, <i>"We will always end up feeling not good enough!"</i></p>
+  <p>An alarm going off doesn't mean there's a fire.</p>
+  <p class="src">Sources: Russ Harris, <i>The Happiness Trap</i> 2007; Paul Gilbert 2009.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🏷️"><span class="tag">2</span><h2>Hearing it is not obeying it</h2></div>
+<div class="split" style="--c:var(--voice)">
+ <div class="txt">
+  <p class="lead">You don't have to win an argument with the voice. You only have to notice it.</p>
+  <p>Put six words in front of it: <i>"I'm having the thought that…"</i> So "I'm not good enough" becomes "I'm having the thought that I'm not good enough." Russ Harris teaches this in ACT therapy.</p>
+  <p>In a 2016 study, this made bad thoughts about yourself feel less true, and it worked better than arguing back. A review of 39 trials found the therapy it comes from works.</p>
+  <p>Then use your name. Psychologist Ethan Kross found that talking to yourself as "you" or by name, like "Jacob, you're okay," calmed people down and cut down on replaying.</p>
+  <p class="src">Sources: Harris; Larsson 2016; A-Tjak 2015 (39 trials); Kross 2014 (7 studies).</p>
+ </div>
+</div>
+
+<div class="part" data-e="💪"><span class="tag">3</span><h2>Kind is not soft</h2></div>
+<div class="split" style="--c:var(--voice)">
+ <div class="txt">
+  <p class="lead">Lots of people think being gentle with themselves will make them lazy. The research says the opposite.</p>
+  <p>Kristin Neff, a researcher at the University of Texas, says the critic means well. It <i>"worries that without its constant nagging, we'd never improve, be accepted by others, or be safe."</i> It just uses the wrong tool.</p>
+  <p>Juliana Breines and Serena Chen gave students a hard test they were set up to fail. The ones told to be kind to themselves studied longer for the retest.</p>
+  <p>Across 27 trials, learning self-compassion lowered self-criticism by a medium amount.</p>
+  <p>So when you fall short, talk to yourself like a good coach, not a drill sergeant: <i>"Everyone makes mistakes sometimes."</i></p>
+  <p class="src">Sources: Neff, self-compassion.org; Breines &amp; Chen 2012; Ferrari 2019 (27 trials).</p>
+ </div>
+</div>
+
+<div class="part" data-e="🚫"><span class="tag">4</span><h2>Don't fight it, don't feed it</h2></div>
+<div class="split" style="--c:var(--voice)">
+ <div class="txt">
+  <p class="lead">Three things feel like they should help, but make the voice louder.</p>
+  <ol><li><b>Shoving it away.</b> Pushing a thought down often brings it back stronger. Neff says telling the critic to shut up just starts another fight inside you.</li><li><b>Asking "am I okay?" over and over.</b> Across 38 studies, asking for reassurance again and again went with more depression.</li><li><b>Replaying it.</b> Going over the same bad thought all night deepens low mood and blocks problem solving.</li></ol>
+  <p>Instead: notice it, name it, and go do one small thing you care about.</p>
+  <p class="src">Sources: Wenzlaff &amp; Wegner 2000; Starr &amp; Davila 2008 (38 studies); Nolen-Hoeksema 2008.</p>
+ </div>
+</div>
+
+<div class="part" data-e="⚖️"><span class="tag">5</span><h2>Your worth is not a grade</h2></div>
+<div class="split" style="--c:var(--voice)">
+ <div class="txt">
+  <p class="lead">Your worth and how well you did today are two different things.</p>
+  <p>Sister Joy D. Jones taught this in <a href="https://www.churchofjesuschrist.org/study/general-conference/2017/10/value-beyond-measure?lang=eng" target="_blank" rel="noopener">general conference</a>: <i>"If we sin, we are less worthy, but we are never worth less!"</i> She also said, <i>"Our worth was determined before we ever came to this earth."</i></p>
+  <p>Elder J. Devn Cornish asked the exact question in your head: <a href="https://www.churchofjesuschrist.org/study/general-conference/2016/10/am-i-good-enough-will-i-make-it?lang=eng" target="_blank" rel="noopener">"Am I good enough?"</a> His answer: <i>"The God of heaven is not a heartless referee looking for any excuse to throw us out of the game."</i></p>
+  <p>Research points the same way. Worth built on being kind to yourself stays steadier than worth built on beating other people.</p>
+  <p class="src">Sources: Jones, "Value Beyond Measure," Oct 2017; Cornish, "Am I Good Enough? Will I Make It?," Oct 2016; Neff &amp; Vonk 2009.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🎥"><span class="tag">6</span><h2>Videos on the inner critic</h2></div>
+<div class="vids v3">
+ <a class="vid" href="https://www.youtube.com/watch?v=206WtwEyqzg" target="_blank" rel="noopener"><div class="th"><img src="thumbs/206WtwEyqzg.jpg" alt="Thank Your Mind"><div class="pl"><span></span></div><div class="du">1:47</div></div><div class="vb"><b>Thank Your Mind</b><span>Russ Harris</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=LKwXIBgmNx8" target="_blank" rel="noopener"><div class="th"><img src="thumbs/LKwXIBgmNx8.jpg" alt="Why We Criticize Ourselves"><div class="pl"><span></span></div><div class="du">5:16</div></div><div class="vb"><b>Why We Criticize Ourselves</b><span>Kristin Neff</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=11U0h0DPu7k" target="_blank" rel="noopener"><div class="th"><img src="thumbs/11U0h0DPu7k.jpg" alt="Self-Compassion in 3 Parts"><div class="pl"><span></span></div><div class="du">6:19</div></div><div class="vb"><b>Self-Compassion in 3 Parts</b><span>Kristin Neff · Greater Good</span></div></a>
+</div>
+<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#daily" style="--c:var(--day)"><small>← Ch 13</small>🧘 5 minutes a day, on good days</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><a class="pg nx" href="#smart" style="--c:var(--smart)"><small>Ch 15 →</small>🎓 "I'm not smart."</a></nav>
+<button class="closeb" type="button">▲ Close this part</button>
+</div>
+</details>
+
+<details class="sec" id="smart" style="--c:var(--smart)">
+<summary><div class="sh"><span class="si">🎓</span><div class="st"><span class="chap">Chapter 15</span><b>"I'm not smart."</b><small>For feeling less smart than the people around you, or just not a "smart person."</small><small class="sl">Sounds like: "Everyone here is smarter than me," "I'm just not a smart person," "I'm behind"</small><div class="toc"><span>Inside:</span> It's the pond, not the fish, Hard study feels dumb, but it works, Your brain is still growing, Old you is the only fair comparison, Smart people feel this too, Weak things can become strong, Videos on feeling smart enough</div></div><span class="chev" aria-hidden="true">▾</span></div></summary>
+<div class="sb">
+<div class="part" data-e="🐟"><span class="tag">1</span><h2>It's the pond, not the fish</h2></div>
+<div class="split" style="--c:var(--smart)">
+ <div class="txt">
+  <p class="lead">You moved into one of the strongest ponds there is: BYU, pre-law, and LSAT people.</p>
+  <p>Researcher Herbert Marsh found something called the big-fish-little-pond effect. The same student feels less smart in a strong group than in a weaker one. It has shown up in over 40 countries.</p>
+  <p>A 2018 review found that looking up at people who seem better mostly drags down one thing: how you rate your own ability.</p>
+  <p>So feeling behind here is what a strong pond does to anyone. It is not a reading of your brain.</p>
+  <p class="src">Sources: Marsh &amp; Parker 1984; Marsh 2008; Gerber, Wheeler &amp; Suls 2018.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🧩"><span class="tag">2</span><h2>Hard study feels dumb, but it works</h2></div>
+<div class="split" style="--c:var(--smart)">
+ <div class="txt">
+  <p class="lead">When studying feels slow and clumsy, that is often the part that's working.</p>
+  <p>Henry Roediger and Jeffrey Karpicke had students either reread a passage or quiz themselves on it. A week later, the quizzers remembered 61%. The rereaders remembered 40%.</p>
+  <p>The rereaders felt more sure of themselves, and they were wrong. Rereading and highlighting feel productive but give a false sense of confidence.</p>
+  <p>UCLA psychologist Robert Bjork explains why: <i>"What we can observe is performance, but what we have to infer is learning."</i> Struggling in the moment is not proof you're slow.</p>
+  <p>Try it: close the book and write down what you remember. Then check.</p>
+  <p class="src">Sources: Roediger &amp; Karpicke 2006; Dunlosky 2013; Bjork, APS Observer.</p>
+ </div>
+ <div class="viz"><div class="vlab">Remembered one week later</div>
+  <div class="bars" style="--c:var(--smart)">
+   <div class="bar"><span>Quizzed themselves</span><i style="width:61%"></i><span>61</span></div>
+   <div class="bar"><span>Reread it</span><i style="width:40%"></i><span>40</span></div>
+  </div>
+  <div class="cap">Roediger &amp; Karpicke 2006</div>
+ </div>
+</div>
+
+<div class="part" data-e="🌱"><span class="tag">3</span><h2>Your brain is still growing</h2></div>
+<div class="split" style="--c:var(--smart)">
+ <div class="txt">
+  <p class="lead">School doesn't just test how smart you are. It makes you smarter.</p>
+  <p>Stuart Ritchie and Elliot Tucker-Drob looked at studies with over 600,000 people. Each extra year of school added about 1 to 5 IQ points, and the gain lasted into old age.</p>
+  <p>They called education the most consistent way anyone has found to raise intelligence.</p>
+  <p>Carol Dweck's "growth mindset" idea is real but small. Big studies found it helps struggling students most, and only a little on average. Dweck says growth also needs better methods, not just trying harder.</p>
+  <p>Every semester you finish counts.</p>
+  <p class="src">Sources: Ritchie &amp; Tucker-Drob 2018 (600,000+ people); Sisk 2018; Yeager 2019.</p>
+ </div>
+</div>
+
+<div class="part" data-e="📓"><span class="tag">4</span><h2>Old you is the only fair comparison</h2></div>
+<div class="split" style="--c:var(--smart)">
+ <div class="txt">
+  <p class="lead">Comparing yourself to the smartest person in class is a rigged game. Compare yourself to September you.</p>
+  <p>BYU professor J.B. Haws <a href="https://www.churchofjesuschrist.org/study/ya-weekly/2025/06/wrestling-with-comparisons?lang=eng" target="_blank" rel="noopener">taught students</a> that God <i>"only compares me with old me."</i></p>
+  <p>Research backs this up. Across 138 trials, keeping track of your progress helped people reach their goals, more so when they wrote it down.</p>
+  <p>Tonight, write one thing you can do now that you couldn't do a few months ago. That list is real evidence. The "I'm not smart" voice has none.</p>
+  <p class="src">Sources: J.B. Haws, YA Weekly, June 2025; Harkin 2016 (138 trials).</p>
+ </div>
+</div>
+
+<div class="part" data-e="🎓"><span class="tag">5</span><h2>Smart people feel this too</h2></div>
+<div class="split" style="--c:var(--smart)">
+ <div class="txt">
+  <p class="lead">Feeling not smart enough is common in smart people.</p>
+  <p>In 1978, psychologists Pauline Clance and Suzanne Imes studied over 150 top students and PhDs. Many still believed they weren't intelligent and had fooled everyone.</p>
+  <p>A big 2020 review found the feeling is common in both men and women, and often comes with anxiety and low mood.</p>
+  <p>If focus or memory is a struggle, that's not the same as being dumb. The University of Minnesota puts it plainly: ADHD is not tied to intelligence.</p>
+  <p>Talking about the feeling with someone you trust helps most.</p>
+  <p class="src">Sources: Clance &amp; Imes 1978; Bravata 2020; University of Minnesota.</p>
+ </div>
+</div>
+
+<div class="part" data-e="⛪"><span class="tag">6</span><h2>Weak things can become strong</h2></div>
+<div class="split" style="--c:var(--smart)">
+ <div class="txt">
+  <p class="lead">The Lord doesn't grade on intelligence.</p>
+  <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/ether/12?lang=eng&id=p27#p27" target="_blank" rel="noopener">Ether 12:27</a>: <i>"I give unto men weakness that they may be humble… then will I make weak things become strong unto them."</i>
+  <p>Psychologist Wendy Ulrich <a href="https://www.churchofjesuschrist.org/study/ensign/2015/04/it-isnt-a-sin-to-be-weak?lang=eng" target="_blank" rel="noopener">pointed out</a> what that verse promises: <i>"Here God is not offering to change Moroni's weakness, but to change Moroni."</i></p>
+  <p>Elder Holland <a href="https://www.churchofjesuschrist.org/study/general-conference/2002/04/the-other-prodigal?lang=eng" target="_blank" rel="noopener">said it straight</a>: <i>"He doesn't measure our talents or our looks; He doesn't measure our professions or our possessions. He cheers on every runner, calling out that the race is against sin, not against each other."</i></p>
+  <p class="src">Sources: Ether 12:27; Ulrich, "It Isn't a Sin to Be Weak," Ensign, April 2015; Holland, "The Other Prodigal," April 2002.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🎥"><span class="tag">7</span><h2>Videos on feeling smart enough</h2></div>
+<div class="vids v3">
+ <a class="vid" href="https://www.youtube.com/watch?v=_X0mgOOSpLU" target="_blank" rel="noopener"><div class="th"><img src="thumbs/_X0mgOOSpLU.jpg" alt="The Power of Believing You Can Improve"><div class="pl"><span></span></div><div class="du">10:25</div></div><div class="vb"><b>The Power of Believing You Can Improve</b><span>Carol Dweck · TED</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=ZQUxL4Jm1Lo" target="_blank" rel="noopener"><div class="th"><img src="thumbs/ZQUxL4Jm1Lo.jpg" alt="What Is Impostor Syndrome?"><div class="pl"><span></span></div><div class="du">4:19</div></div><div class="vb"><b>What Is Impostor Syndrome?</b><span>TED-Ed</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=IvtZBUSplr4" target="_blank" rel="noopener"><div class="th"><img src="thumbs/IvtZBUSplr4.jpg" alt="Self-Esteem vs. Self-Compassion"><div class="pl"><span></span></div><div class="du">19:01</div></div><div class="vb"><b>Self-Esteem vs. Self-Compassion</b><span>Kristin Neff · TEDx</span></div></a>
+</div>
+<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#voice" style="--c:var(--voice)"><small>← Ch 14</small>🗣️ "I'm not good enough."</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><a class="pg nx" href="#spiral" style="--c:var(--spiral)"><small>Ch 16 →</small>🌀 When I spiral</a></nav>
+<button class="closeb" type="button">▲ Close this part</button>
+</div>
+</details>
+
+<details class="sec" id="spiral" style="--c:var(--spiral)">
+<summary><div class="sh"><span class="si">🌀</span><div class="st"><span class="chap">Chapter 16</span><b>When I spiral</b><small>For when one bad thought snowballs, and an hour later you're still going.</small><small class="sl">Sounds like: "Why am I like this?", "What if…", the same thought for the third time</small><div class="toc"><span>Inside:</span> Your brain thinks it's helping, Catch it in the first minute, Talk to yourself like a coach, Swap "why" for "what now", Give the worry an appointment, When it's been going for an hour, Videos on spiraling</div></div><span class="chev" aria-hidden="true">▾</span></div></summary>
+<div class="sb">
+<div class="part" data-e="🔁"><span class="tag">1</span><h2>Your brain thinks it's helping</h2></div>
+<div class="split" style="--c:var(--spiral)">
+ <div class="txt">
+  <p class="lead">When one bad thought turns into twenty, your brain believes it is solving a problem.</p>
+  <p>Psychologist Susan Albers says, <i>"It's like pacing in a room."</i> Lots of steps, but you never get anywhere new.</p>
+  <p>Susan Nolen-Hoeksema at Yale studied this for years. She found that going over a bad feeling and its causes, instead of acting, makes low moods deeper and last longer.</p>
+  <p>A low mood also pulls up more bad memories. They feel like proof, but the mood picked them.</p>
+  <p>Nothing is broken in you. It's a helper stuck on repeat. Your job isn't to win the argument. It's to step out of the room.</p>
+  <p class="src">Sources: Albers, Cleveland Clinic; Nolen-Hoeksema 1991, 2008; Joormann.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🔎"><span class="tag">2</span><h2>Catch it in the first minute</h2></div>
+<div class="split" style="--c:var(--spiral)">
+ <div class="txt">
+  <p class="lead">Spirals have warning signs. The earlier you name one, the easier it stops.</p>
+  <ul><li>It's the same thought for the third time.</li><li>You keep asking "why?"</li><li>Nothing new is coming.</li><li>You're tired, alone, or in bed.</li></ul>
+  <p>Tiredness matters. Students who slept less and went to bed later had more looping thoughts.</p>
+  <p>When you spot one, say: <i>"This is a loop, not a plan."</i></p>
+  <p class="src">Sources: Kross, <i>Chatter</i> 2021; Nota &amp; Coles 2014.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🗣️"><span class="tag">3</span><h2>Talk to yourself like a coach</h2></div>
+<div class="split" style="--c:var(--spiral)">
+ <div class="txt">
+  <p class="lead">Use your own name. It calms you down fast.</p>
+  <p>Psychologist Ethan Kross at the University of Michigan found that talking to yourself by name, like "Jacob, you can handle this," lowers stress and cuts down on replaying. He ran 7 studies with 585 people.</p>
+  <p>It works because advice is easier to give to someone else. Brain scans showed the calm starts within a second, with no extra effort.</p>
+  <p>Kross uses it on himself: <i>"All right, Ethan, you could do this."</i> Put your name in. Be kind and specific, like a good mission companion would be.</p>
+  <p class="src">Sources: Kross et al. 2014 (7 studies); Moser et al. 2017; Kross, Nautilus interview.</p>
+ </div>
+</div>
+
+<div class="part" data-e="❓"><span class="tag">4</span><h2>Swap "why" for "what now"</h2></div>
+<div class="split" style="--c:var(--spiral)">
+ <div class="txt">
+  <p class="lead">"Why am I like this?" feeds the spiral. "What happened, and what's my next step?" starves it.</p>
+  <p>Edward Watkins at the University of Exeter found that asking "why" after a setback made people more upset. Walking through what happened, step by step, made them less upset.</p>
+  <p>In his small trial of a therapy built on this, 62% of people got better, compared with 21% without it.</p>
+  <p>So when you notice "why," switch to: <i>"What happened? What's one next step?"</i></p>
+  <p class="src">Sources: Watkins, Moberly &amp; Moulds 2008; Watkins 2011 (42 people).</p>
+ </div>
+ <div class="viz"><div class="vlab">Got better in a small trial</div>
+  <div class="bars" style="--c:var(--spiral)">
+   <div class="bar"><span>With "what now" therapy</span><i style="width:62%"></i><span>62</span></div>
+   <div class="bar"><span>Without it</span><i style="width:21%"></i><span>21</span></div>
+  </div>
+  <div class="cap">Watkins 2011, a small trial</div>
+ </div>
+</div>
+
+<div class="part" data-e="📅"><span class="tag">5</span><h2>Give the worry an appointment</h2></div>
+<div class="split" style="--c:var(--spiral)">
+ <div class="txt">
+  <p class="lead">You don't have to solve it now. Give it a time slot instead.</p>
+  <p>Pick 15 minutes each day, earlier in the evening. When a worry shows up at another time, write one line and tell it, "Not now. 5:30."</p>
+  <p>This idea comes from psychologist Tom Borkovec. A 2024 review of 999 people found it made worry shorter and less frequent. Adding an if-then plan ("If a worry comes, then I write it down for 5:30") helped even more.</p>
+  <p>Often by 5:30, the worry has lost its grip. That's proof it was never as urgent as it felt.</p>
+  <p class="src">Sources: Borkovec 1983; Dippel 2024 (999 people); McCarrick 2025.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🚶"><span class="tag">6</span><h2>When it's been going for an hour</h2></div>
+<div class="split" style="--c:var(--spiral)">
+ <div class="txt">
+  <p class="lead">After an hour, more thinking is the trap, not the fix.</p>
+  <b>Move your body.</b> In one study, 30 minutes of exercise lowered looping thoughts, starting around minute 10. A walk in nature calmed people's spiraling more than a city walk.
+  <b>Then do one small, concrete task.</b> Something with your hands or full focus.
+  <b>If it's late, sleep is the goal.</b> Elder Holland said, <i>"Fatigue is the common enemy of us all—so slow down, rest up, replenish, and refill."</i>
+  <p>The Savior's promise is for this too: <i>"Come unto me, all ye that labour and are heavy laden, and I will give you rest."</i> If spirals happen most days, a counselor trained in this is a strength, not a failure. BYU CAPS is free.</p>
+  <p class="src">Sources: Welkerling; Bratman 2015; Holland, "<a href="https://www.churchofjesuschrist.org/study/general-conference/2013/10/like-a-broken-vessel?lang=eng" target="_blank" rel="noopener">Like a Broken Vessel</a>," Oct 2013; <a href="https://www.churchofjesuschrist.org/study/scriptures/nt/matt/11?lang=eng&id=p28#p28" target="_blank" rel="noopener">Matthew 11:28</a>.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🎥"><span class="tag">7</span><h2>Videos on spiraling</h2></div>
+<div class="vids v3">
+ <a class="vid" href="https://www.youtube.com/watch?v=xb0nLpdWttA" target="_blank" rel="noopener"><div class="th"><img src="thumbs/xb0nLpdWttA.jpg" alt="How to Harness Your Inner Voice"><div class="pl"><span></span></div><div class="du">12:53</div></div><div class="vb"><b>How to Harness Your Inner Voice</b><span>Ethan Kross · TED</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=NAT9pFN2GqU" target="_blank" rel="noopener"><div class="th"><img src="thumbs/NAT9pFN2GqU.jpg" alt="Two Things You Can Do to Stop Ruminating"><div class="pl"><span></span></div><div class="du">7:30</div></div><div class="vb"><b>Two Things You Can Do to Stop Ruminating</b><span>Dr. Tracey Marks</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=CRc9WJfpcKc" target="_blank" rel="noopener"><div class="th"><img src="thumbs/CRc9WJfpcKc.jpg" alt="How to Stop Dwelling on the Past"><div class="pl"><span></span></div><div class="du">11:26</div></div><div class="vb"><b>How to Stop Dwelling on the Past</b><span>Therapy in a Nutshell</span></div></a>
+</div>
+<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#smart" style="--c:var(--smart)"><small>← Ch 15</small>🎓 "I'm not smart."</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><a class="pg nx" href="#embar" style="--c:var(--embar)"><small>Ch 17 →</small>😳 Embarrassed around people</a></nav>
+<button class="closeb" type="button">▲ Close this part</button>
+</div>
+</details>
+
+<details class="sec" id="embar" style="--c:var(--embar)">
+<summary><div class="sh"><span class="si">😳</span><div class="st"><span class="chap">Chapter 17</span><b>Embarrassed around people</b><small>For getting embarrassed easily around people: blushing, saying something dumb, feeling exposed.</small><small class="sl">Sounds like: "I'm so red right now," "Why did I say that?", "They all saw"</small><div class="toc"><span>Inside:</span> Your nerves are quieter than they feel, Embarrassment is a good sign about you, Drop one hiding move, Laugh it off, then let it go, Build it over weeks, not one day, Videos on embarrassment</div></div><span class="chev" aria-hidden="true">▾</span></div></summary>
+<div class="sb">
+<div class="part" data-e="🫣"><span class="tag">1</span><h2>Your nerves are quieter than they feel</h2></div>
+<div class="split" style="--c:var(--embar)">
+ <div class="txt">
+  <p class="lead">When your face gets hot, it feels like everyone can see it. They almost never can.</p>
+  <p>This is called the illusion of transparency. Kenneth Savitsky and Thomas Gilovich at Cornell had people give speeches. The audience rated the speakers as much calmer than the speakers rated themselves.</p>
+  <p>Then they told a new group of speakers about it: <i>"Know that if you become nervous, you'll probably be the only one to know."</i> Those speakers felt calmer and gave better speeches, by their own rating and the audience's.</p>
+  <p>In another study, people wearing an embarrassing T-shirt guessed about half the room noticed. About a quarter did.</p>
+  <p class="src">Sources: Savitsky &amp; Gilovich 2003; Gilovich, Medvec &amp; Savitsky 2000.</p>
+ </div>
+ <div class="viz"><div class="vlab">Who noticed the embarrassing shirt</div>
+  <div class="bars" style="--c:var(--embar)">
+   <div class="bar"><span>Wearers guessed</span><i style="width:46%"></i><span>46</span></div>
+   <div class="bar"><span>Really noticed</span><i style="width:23%"></i><span>23</span></div>
+  </div>
+  <div class="cap">Gilovich, Medvec &amp; Savitsky 2000</div>
+ </div>
+</div>
+
+<div class="part" data-e="❤️"><span class="tag">2</span><h2>Embarrassment is a good sign about you</h2></div>
+<div class="split" style="--c:var(--embar)">
+ <div class="txt">
+  <p class="lead">That "oops" feeling isn't a flaw. It tells people you care.</p>
+  <p>Embarrassment is a quick "sorry" signal that smooths things over after a slip. Matthew Feinberg and Dacher Keltner at Berkeley found people trust someone more when they look a little embarrassed.</p>
+  <p>Feinberg put it simply: <i>"Our data suggests embarrassment is a good thing, not something you should fight."</i></p>
+  <p>Even a blush helps. In two experiments, people rated a face with a blush as more likable after a mishap.</p>
+  <p>Keltner says, <i>"Embarrassment is like an ocean wave."</i> It knocks you down, and then it passes.</p>
+  <p class="src">Sources: Keltner &amp; Buswell 1997; Feinberg, Willer &amp; Keltner 2012; Dijk et al. 2009; Keltner, Greater Good 2009.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🎒"><span class="tag">3</span><h2>Drop one hiding move</h2></div>
+<div class="split" style="--c:var(--embar)">
+ <div class="txt">
+  <p class="lead">The things you do to hide feel safe, but they keep the fear alive.</p>
+  <p>Hiding moves are things like rehearsing every line, looking at the floor, staying quiet, or grabbing your phone. Psychologists call them safety behaviors.</p>
+  <p>They backfire two ways. You never find out you'd have been fine without them. And people actually warm up to you less when you use them.</p>
+  <p>This week, pick one and drop it once a day. Keep eye contact one second longer. Say one thing in class without rehearsing. Then notice what really happened.</p>
+  <p class="src">Sources: Wells et al. 1995; Alden &amp; Bieling 1998; McManus, Sacadura &amp; Clark 2008.</p>
+ </div>
+</div>
+
+<div class="part" data-e="😄"><span class="tag">4</span><h2>Laugh it off, then let it go</h2></div>
+<div class="split" style="--c:var(--embar)">
+ <div class="txt">
+  <p class="lead">When you trip over a word or walk into the wrong room, a small laugh beats looking crushed.</p>
+  <p>Across 6 studies with over 3,000 people, those who laughed at small, harmless slips were seen as warmer and more capable than people who looked mortified.</p>
+  <p>One rule: if your mistake hurt someone, say sorry instead of laughing.</p>
+  <p>Afterward, skip the replay. Going over it again and again goes with more social fear, not less.</p>
+  <p class="src">Sources: Goksel, Sezer &amp; Berman 2026 (6 studies); Edgar et al. 2024.</p>
+ </div>
+</div>
+
+<div class="part" data-e="🏋️"><span class="tag">5</span><h2>Build it over weeks, not one day</h2></div>
+<div class="split" style="--c:var(--embar)">
+ <div class="txt">
+  <p class="lead">Comfort around people grows like a muscle. Start small.</p>
+  <p>Start with easy moments: ask a store clerk a question, or hold eye contact a second longer. Then move up a little.</p>
+  <p>In one blushing course, people who kept turning their attention outward, onto the other person's face and words, improved the most. 56% were better six months later.</p>
+  <p>Be patient with yourself on the way. President Uchtdorf said, <i>"God is fully aware that you and I are not perfect. Let me add: God is also fully aware that the people you think are perfect are not."</i></p>
+  <p>If it keeps you from living your life, CBT with a counselor is the best-tested help. BYU CAPS is free.</p>
+  <p class="src">Sources: Mulkens 2001; BPS Research Digest; Uchtdorf, "<a href="https://www.churchofjesuschrist.org/study/general-conference/2011/10/forget-me-not?lang=eng" target="_blank" rel="noopener">Forget Me Not</a>," Oct 2011; Mayo-Wilson 2014 (101 trials).</p>
+ </div>
+</div>
+
+<div class="part" data-e="🎥"><span class="tag">6</span><h2>Videos on embarrassment</h2></div>
+<div class="vids v3">
+ <a class="vid" href="https://www.youtube.com/watch?v=ZI77a--Ma4M" target="_blank" rel="noopener"><div class="th"><img src="thumbs/ZI77a--Ma4M.jpg" alt="How to Stop Feeling Self-Conscious"><div class="pl"><span></span></div><div class="du">8:30</div></div><div class="vb"><b>How to Stop Feeling Self-Conscious</b><span>Dr. Becky Spelman</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=_gxUt7vXpIE" target="_blank" rel="noopener"><div class="th"><img src="thumbs/_gxUt7vXpIE.jpg" alt="Social Anxiety Safety Behaviors"><div class="pl"><span></span></div><div class="du">4:25</div></div><div class="vb"><b>Social Anxiety Safety Behaviors</b><span>National Social Anxiety Center</span></div></a>
+ <a class="vid" href="https://www.youtube.com/watch?v=9AcQXnOscQ8" target="_blank" rel="noopener"><div class="th"><img src="thumbs/9AcQXnOscQ8.jpg" alt="Why Do We Blush?"><div class="pl"><span></span></div><div class="du">2:18</div></div><div class="vb"><b>Why Do We Blush?</b><span>SciShow</span></div></a>
+</div>
+<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#spiral" style="--c:var(--spiral)"><small>← Ch 16</small>🌀 When I spiral</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><a class="pg nx" href="#science" style="--c:#475569"><small>Appendix →</small>🔬 How sure is all this?</a></nav>
+<button class="closeb" type="button">▲ Close this part</button>
+</div>
+</details>
+
+<!--/NEW--><div class="grp book-part" id="grp-research"><span class="pk">Back of the book</span><span class="pe">🔬</span><b>The research</b><small>for when you want the details</small></div>
 <details class="sec" id="science" style="--c:#475569">
 <summary><div class="sh"><span class="si">🔬</span><div class="st"><span class="chap">Appendix</span><b>How sure is all this?</b><small>How sure each finding is, the thinking traps to watch for, and every word explained.</small><div class="toc"><span>Inside:</span> How sure each finding is, Not starting and mornings, Feeling stupid and regret, Normal bad feelings and depression, Speaking in class and work, Thinking traps, All eleven in one picture, All the words</div></div><span class="chev" aria-hidden="true">▾</span></div></summary>
 <div class="sb"><div class="part" data-e="🔬"><span class="tag">1</span><h2>How sure each finding is</h2></div>
@@ -2838,7 +3197,7 @@ svg.br{display:block;width:100%;height:26px;color:var(--fg)}
  <div class="d" style="--c:var(--dep)"><div class="t"><span class="pt">DEPRESSION</span>external shame</div>feeling that others look down on you.<span class="tr">🧠 the judge you imagine in the room</span></div>
  <div class="d" style="--c:var(--bad)"><div class="t"><span class="pt">WATCH OUT</span>scrupulosity</div>re-confessing the same thing over and over. Religious OCD.<span class="tr">🧠 an alarm that won't stop after the fire is out</span></div>
 </div>
-<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#daily" style="--c:var(--day)"><small>← Ch 13</small>🧘 5 minutes a day, on good days</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><span class="pg nx empty"></span></nav>
+<nav class="pager" aria-label="Chapter navigation"><a class="pg pv" href="#embar" style="--c:var(--embar)"><small>← Ch 17</small>😳 Embarrassed around people</a><a class="pg toc-l" href="#contents"><small>Back to</small>📖 Contents</a><span class="pg nx empty"></span></nav>
 <button class="closeb" type="button">▲ Close this part</button>
 </div>
 </details>
@@ -3049,7 +3408,7 @@ body.cm-lesson .txt blockquote{margin:0 0 16px;padding:2px 0 2px 18px;border-lef
 body.cm-lesson .viz+.txt{margin-top:28px}
 .crow{display:flex;justify-content:space-between}
 </style>
-<script>window.LEARN=[{"name":"Right now","chapters":[{"id":"sos","emoji":"🆘","num":"1","title":"Calm down fast","short":"Calm down fast","desc":"Use this first, for any bad feeling. It works in anywhere from 30 seconds to 10 minutes.","tile":"#b4453a","lessons":[{"t":"Start with a slow sigh","e":"🌬️","min":2},{"t":"Match the tool to the feeling","e":"🌡️","min":2},{"t":"When you can't leave the room","e":"🤫","min":1},{"t":"What the research really says","e":"🔬","min":1},{"t":"When someone is mean to you","e":"🧊","min":3},{"t":"Videos for the moment","e":"🎥","min":1}]}]},{"name":"Around other people","chapters":[{"id":"awk","emoji":"😬","num":"2","title":"Feeling watched or awkward","short":"Feeling watched or awkward","desc":"For when it feels like everyone is watching or judging you, and for the cringe replays afterward.","tile":"#2f5fa8","lessons":[{"t":"Your brain is too hard on you","e":"🔦","min":1},{"t":"Point your attention at them","e":"💬","min":1},{"t":"When a cringe memory hits","e":"🌀","min":1},{"t":"When you feel not good enough","e":"⛪","min":1},{"t":"When you feel small and need them to like you","e":"🐭","min":3},{"t":"When shame makes you want to hide","e":"🫣","min":3},{"t":"Videos on awkwardness","e":"🎥","min":1}]},{"id":"speak","emoji":"🎤","num":"3","title":"Scared to speak up","short":"Scared to speak up","desc":"For the fear of talking in class, in lessons or in groups.","tile":"#1d7a70","lessons":[{"t":"Your four fears, answered","e":"😟","min":2},{"t":"Use one line every time","e":"🧩","min":2},{"t":"Why rehearsing in your head backfires","e":"🌀","min":1},{"t":"Four ways out of your head","e":"🧭","min":1},{"t":"You don't have to fully get it","e":"📖","min":2},{"t":"A plan for each class","e":"⏱️","min":1},{"t":"Climb the fear ladder slowly","e":"🪜","min":1},{"t":"Cold calls in law school","e":"⚖️","min":1},{"t":"When you freeze","e":"🛟","min":1},{"t":"People who were scared too","e":"🏆","min":1},{"t":"Videos on speaking up","e":"🎥","min":1}]},{"id":"perform","emoji":"🎭","num":"4","title":"Feeling like I have to perform","short":"Feeling like I have to perform","desc":"For when it feels like people only like you if you're perfect or impressive.","tile":"#a3406d","lessons":[{"t":"There's a name for this feeling","e":"🎭","min":1},{"t":"Why the act makes you lonelier","e":"🔁","min":1},{"t":"People like the real you more","e":"🔬","min":1},{"t":"Six small tools to try","e":"🧰","min":2},{"t":"This week's test","e":"🧪","min":1},{"t":"What makes it worse","e":"⚠️","min":1},{"t":"Books and words to keep","e":"📚","min":1},{"t":"Videos on performing and people-pleasing","e":"🎥","min":1}]}]},{"name":"How I see myself","chapters":[{"id":"shame","emoji":"🔥","num":"5","title":"Shame about things I did in the past","short":"Shame about the past","desc":"For old memories of things you did and still regret.","tile":"#c2622a","lessons":[{"t":"Shame and guilt are different","e":"🔥","min":1},{"t":"A small practice for each week","e":"✍️","min":1},{"t":"Remembering doesn't mean you're not forgiven","e":"⛪","min":1},{"t":"Forgiving yourself is part of repenting","e":"🕊️","min":1},{"t":"Books and people who've been there","e":"📚","min":1},{"t":"Videos on shame","e":"🎥","min":1}]},{"id":"regret","emoji":"😔","num":"6","title":"My mission","short":"My mission","desc":"For when you look back at your mission and only see what you did wrong. It works for any hard season.","tile":"#7a6a5c","lessons":[{"t":"Missionaries who felt like you","e":"🧍","min":3},{"t":"Why you're so hard on your mission self","e":"⚖️","min":2},{"t":"You were a leader and don't think you were a good one","e":"🧭","min":3},{"t":"When you're not the funny one or the one in charge","e":"🪑","min":2},{"t":"When you can't think straight around people","e":"🧩","min":2},{"t":"Cringing means you've grown","e":"🌱","min":1},{"t":"People who fell short and came back","e":"🧔","min":1},{"t":"How people really move on","e":"🔬","min":1},{"t":"Rewrite the story","e":"✍️","min":1},{"t":"What Church leaders say","e":"⛪","min":1},{"t":"What makes it worse","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on regret and coming home","e":"🎥","min":1}]},{"id":"dumb","emoji":"🧠","num":"7","title":"\"Why am I so stupid?\"","short":"\"Why am I so stupid?\"","desc":"For when you call yourself stupid after a mistake, or have felt dumb for years.","tile":"#5a4fb0","lessons":[{"t":"The voice has a name","e":"🧠","min":1},{"t":"Feeling stupid isn't proof","e":"🔎","min":1},{"t":"Being harsh makes you worse","e":"🎯","min":1},{"t":"Swap the words when it hits","e":"🔄","min":1},{"t":"Notice the other side","e":"🧾","min":1},{"t":"How God measures you","e":"⛪","min":1},{"t":"When your brother makes you feel like a loser","e":"🪞","min":4},{"t":"What backfires","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on feeling stupid","e":"🎥","min":1}]}]},{"name":"Low moods","chapters":[{"id":"normal","emoji":"🌦️","num":"8","title":"Is it normal to just feel bad?","short":"Is it normal to feel bad?","desc":"Bad days, bad moods and strange thoughts are normal, and this chapter shows what to do with them.","tile":"#4d7a2c","lessons":[{"t":"Everyone feels bad sometimes","e":"🌦️","min":1},{"t":"Other people hide it","e":"🙈","min":1},{"t":"Weird thoughts are normal too","e":"💭","min":1},{"t":"Let the feeling be there","e":"🤲","min":2},{"t":"What to do with a bad feeling","e":"👣","min":1},{"t":"What the Church says","e":"⛪","min":1},{"t":"Normal, or time to get help","e":"🚦","min":1},{"t":"Videos on normal bad feelings","e":"🎥","min":1}]},{"id":"dep","emoji":"🌧️","num":"9","title":"Depression and shame","short":"Depression and shame","desc":"Low mood that sticks around, and the shame that tells you something is wrong with you.","tile":"#3f5877","lessons":[{"t":"Depression is more than a sad day","e":"🌧️","min":2},{"t":"There's no single cause","e":"🧩","min":2},{"t":"Shame and depression feed each other","e":"🔁","min":1},{"t":"The treatments that work","e":"🔬","min":2},{"t":"Small steps on a low day","e":"👣","min":1},{"t":"What Church leaders have said","e":"⛪","min":1},{"t":"People who lived through it","e":"🗣️","min":2},{"t":"What makes it worse","e":"🚧","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Books that help","e":"📚","min":1},{"t":"Videos on depression","e":"🎥","min":1}]}]},{"name":"Daily life","chapters":[{"id":"start","emoji":"⏳","num":"10","title":"Shame about not starting","short":"Shame about not starting","desc":"Putting things off, and then feeling ashamed that you're behind.","tile":"#a87612","lessons":[{"t":"Why you put things off","e":"🔁","min":1},{"t":"Being kind helps you start","e":"💛","min":1},{"t":"Make it feel fixable","e":"🔧","min":1},{"t":"Restart in five small steps","e":"🚪","min":1},{"t":"Lower the wall first","e":"🧱","min":1},{"t":"It's never too late to start","e":"⛪","min":1},{"t":"What backfires","e":"🚧","min":1},{"t":"Books that help","e":"📚","min":1},{"t":"Videos on starting","e":"🎥","min":1}]},{"id":"morning","emoji":"🌅","num":"11","title":"Awful thoughts when I wake up","short":"Awful thoughts when I wake up","desc":"Bad thoughts that flood in right when you wake up.","tile":"#2a7ba3","lessons":[{"t":"Why mornings hit hardest","e":"🌅","min":2},{"t":"Cortisol isn't the whole story","e":"🌙","min":1},{"t":"Why the thoughts loop","e":"🌀","min":1},{"t":"Your first 10 minutes","e":"🛏️","min":1},{"t":"Park it for later","e":"🅿️","min":1},{"t":"New every morning","e":"⛪","min":1},{"t":"What makes mornings worse","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on mornings and replaying","e":"🎥","min":1}]},{"id":"work","emoji":"💼","num":"12","title":"Scared of messing up at work","short":"Scared of messing up at work","desc":"Worry about making mistakes, not doing things perfectly, or not looking good enough.","tile":"#9b3550","lessons":[{"t":"Six tricks for a bad moment","e":"🧠","min":2},{"t":"You're not the only one","e":"🙋","min":1},{"t":"The 1-minute plan for a mistake","e":"⏱️","min":1},{"t":"When it has to be perfect","e":"💯","min":1},{"t":"Worrying about how you look","e":"🪞","min":1},{"t":"Be good enough on purpose","e":"🧪","min":1},{"t":"What the Church says","e":"⛪","min":1},{"t":"What makes it worse","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on mistakes and looks","e":"🎥","min":1}]}]},{"name":"Good days","chapters":[{"id":"daily","emoji":"🧘","num":"13","title":"5 minutes a day, on good days","short":"A few minutes a day","desc":"Practice on good days, so the tools are ready on the bad ones.","tile":"#6a49ad","lessons":[{"t":"Four steps in three minutes","e":"🧘","min":1},{"t":"Missing a day is fine","e":"☁️","min":1}]}]},{"name":"The research","chapters":[{"id":"science","emoji":"🔬","num":"Appendix","title":"How sure is all this?","short":"How sure is all this?","desc":"How sure each finding is, the thinking traps to watch for, and every word explained.","tile":"#46505e","lessons":[{"t":"How sure each finding is","e":"🔬","min":2},{"t":"Not starting and mornings","e":"⏳","min":1},{"t":"Feeling stupid and regret","e":"🧠","min":1},{"t":"Normal bad feelings and depression","e":"🌧️","min":1},{"t":"Speaking in class and work","e":"💼","min":1},{"t":"Thinking traps","e":"⚠️","min":1},{"t":"All eleven in one picture","e":"🗺️","min":2},{"t":"All the words","e":"","min":8}]}]}];</script>
+<script>window.LEARN=[{"name":"Right now","chapters":[{"id":"sos","emoji":"🆘","num":"1","title":"Calm down fast","short":"Calm down fast","desc":"Use this first, for any bad feeling. It works in anywhere from 30 seconds to 10 minutes.","tile":"#b4453a","lessons":[{"t":"Start with a slow sigh","e":"🌬️","min":2},{"t":"Match the tool to the feeling","e":"🌡️","min":2},{"t":"When you can't leave the room","e":"🤫","min":1},{"t":"What the research really says","e":"🔬","min":1},{"t":"When someone is mean to you","e":"🧊","min":3},{"t":"Videos for the moment","e":"🎥","min":1}]}]},{"name":"Around other people","chapters":[{"id":"awk","emoji":"😬","num":"2","title":"Feeling watched or awkward","short":"Feeling watched or awkward","desc":"For when it feels like everyone is watching or judging you, and for the cringe replays afterward.","tile":"#2f5fa8","lessons":[{"t":"Your brain is too hard on you","e":"🔦","min":1},{"t":"Point your attention at them","e":"💬","min":1},{"t":"When a cringe memory hits","e":"🌀","min":1},{"t":"When you feel not good enough","e":"⛪","min":1},{"t":"When you feel small and need them to like you","e":"🐭","min":3},{"t":"When shame makes you want to hide","e":"🫣","min":3},{"t":"Videos on awkwardness","e":"🎥","min":1}]},{"id":"speak","emoji":"🎤","num":"3","title":"Scared to speak up","short":"Scared to speak up","desc":"For the fear of talking in class, in lessons or in groups.","tile":"#1d7a70","lessons":[{"t":"Your four fears, answered","e":"😟","min":2},{"t":"Use one line every time","e":"🧩","min":2},{"t":"Why rehearsing in your head backfires","e":"🌀","min":1},{"t":"Four ways out of your head","e":"🧭","min":1},{"t":"You don't have to fully get it","e":"📖","min":2},{"t":"A plan for each class","e":"⏱️","min":1},{"t":"Climb the fear ladder slowly","e":"🪜","min":1},{"t":"Cold calls in law school","e":"⚖️","min":1},{"t":"When you freeze","e":"🛟","min":1},{"t":"People who were scared too","e":"🏆","min":1},{"t":"Videos on speaking up","e":"🎥","min":1}]},{"id":"perform","emoji":"🎭","num":"4","title":"Feeling like I have to perform","short":"Feeling like I have to perform","desc":"For when it feels like people only like you if you're perfect or impressive.","tile":"#a3406d","lessons":[{"t":"There's a name for this feeling","e":"🎭","min":1},{"t":"Why the act makes you lonelier","e":"🔁","min":1},{"t":"People like the real you more","e":"🔬","min":1},{"t":"Six small tools to try","e":"🧰","min":2},{"t":"This week's test","e":"🧪","min":1},{"t":"What makes it worse","e":"⚠️","min":1},{"t":"Books and words to keep","e":"📚","min":1},{"t":"Videos on performing and people-pleasing","e":"🎥","min":1}]}]},{"name":"How I see myself","chapters":[{"id":"shame","emoji":"🔥","num":"5","title":"Shame about things I did in the past","short":"Shame about the past","desc":"For old memories of things you did and still regret.","tile":"#c2622a","lessons":[{"t":"Shame and guilt are different","e":"🔥","min":1},{"t":"A small practice for each week","e":"✍️","min":1},{"t":"Remembering doesn't mean you're not forgiven","e":"⛪","min":1},{"t":"Forgiving yourself is part of repenting","e":"🕊️","min":1},{"t":"Books and people who've been there","e":"📚","min":1},{"t":"Videos on shame","e":"🎥","min":1}]},{"id":"regret","emoji":"😔","num":"6","title":"My mission","short":"My mission","desc":"For when you look back at your mission and only see what you did wrong. It works for any hard season.","tile":"#7a6a5c","lessons":[{"t":"Missionaries who felt like you","e":"🧍","min":3},{"t":"Why you're so hard on your mission self","e":"⚖️","min":2},{"t":"You were a leader and don't think you were a good one","e":"🧭","min":3},{"t":"When you're not the funny one or the one in charge","e":"🪑","min":2},{"t":"When you can't think straight around people","e":"🧩","min":2},{"t":"Cringing means you've grown","e":"🌱","min":1},{"t":"People who fell short and came back","e":"🧔","min":1},{"t":"How people really move on","e":"🔬","min":1},{"t":"Rewrite the story","e":"✍️","min":1},{"t":"What Church leaders say","e":"⛪","min":1},{"t":"What makes it worse","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on regret and coming home","e":"🎥","min":1}]},{"id":"dumb","emoji":"🧠","num":"7","title":"\"Why am I so stupid?\"","short":"\"Why am I so stupid?\"","desc":"For when you call yourself stupid after a mistake, or have felt dumb for years.","tile":"#5a4fb0","lessons":[{"t":"The voice has a name","e":"🧠","min":1},{"t":"Feeling stupid isn't proof","e":"🔎","min":1},{"t":"Being harsh makes you worse","e":"🎯","min":1},{"t":"Swap the words when it hits","e":"🔄","min":1},{"t":"Notice the other side","e":"🧾","min":1},{"t":"How God measures you","e":"⛪","min":1},{"t":"When your brother makes you feel like a loser","e":"🪞","min":4},{"t":"What backfires","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on feeling stupid","e":"🎥","min":1}]}]},{"name":"Low moods","chapters":[{"id":"normal","emoji":"🌦️","num":"8","title":"Is it normal to just feel bad?","short":"Is it normal to feel bad?","desc":"Bad days, bad moods and strange thoughts are normal, and this chapter shows what to do with them.","tile":"#4d7a2c","lessons":[{"t":"Everyone feels bad sometimes","e":"🌦️","min":1},{"t":"Other people hide it","e":"🙈","min":1},{"t":"Weird thoughts are normal too","e":"💭","min":1},{"t":"Let the feeling be there","e":"🤲","min":2},{"t":"What to do with a bad feeling","e":"👣","min":1},{"t":"What the Church says","e":"⛪","min":1},{"t":"Normal, or time to get help","e":"🚦","min":1},{"t":"Videos on normal bad feelings","e":"🎥","min":1}]},{"id":"dep","emoji":"🌧️","num":"9","title":"Depression and shame","short":"Depression and shame","desc":"Low mood that sticks around, and the shame that tells you something is wrong with you.","tile":"#3f5877","lessons":[{"t":"Depression is more than a sad day","e":"🌧️","min":2},{"t":"There's no single cause","e":"🧩","min":2},{"t":"Shame and depression feed each other","e":"🔁","min":1},{"t":"The treatments that work","e":"🔬","min":2},{"t":"Small steps on a low day","e":"👣","min":1},{"t":"What Church leaders have said","e":"⛪","min":1},{"t":"People who lived through it","e":"🗣️","min":2},{"t":"What makes it worse","e":"🚧","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Books that help","e":"📚","min":1},{"t":"Videos on depression","e":"🎥","min":1}]}]},{"name":"Daily life","chapters":[{"id":"start","emoji":"⏳","num":"10","title":"Shame about not starting","short":"Shame about not starting","desc":"Putting things off, and then feeling ashamed that you're behind.","tile":"#a87612","lessons":[{"t":"Why you put things off","e":"🔁","min":1},{"t":"Being kind helps you start","e":"💛","min":1},{"t":"Make it feel fixable","e":"🔧","min":1},{"t":"Restart in five small steps","e":"🚪","min":1},{"t":"Lower the wall first","e":"🧱","min":1},{"t":"It's never too late to start","e":"⛪","min":1},{"t":"What backfires","e":"🚧","min":1},{"t":"Books that help","e":"📚","min":1},{"t":"Videos on starting","e":"🎥","min":1}]},{"id":"morning","emoji":"🌅","num":"11","title":"Awful thoughts when I wake up","short":"Awful thoughts when I wake up","desc":"Bad thoughts that flood in right when you wake up.","tile":"#2a7ba3","lessons":[{"t":"Why mornings hit hardest","e":"🌅","min":2},{"t":"Cortisol isn't the whole story","e":"🌙","min":1},{"t":"Why the thoughts loop","e":"🌀","min":1},{"t":"Your first 10 minutes","e":"🛏️","min":1},{"t":"Park it for later","e":"🅿️","min":1},{"t":"New every morning","e":"⛪","min":1},{"t":"What makes mornings worse","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on mornings and replaying","e":"🎥","min":1}]},{"id":"work","emoji":"💼","num":"12","title":"Scared of messing up at work","short":"Scared of messing up at work","desc":"Worry about making mistakes, not doing things perfectly, or not looking good enough.","tile":"#9b3550","lessons":[{"t":"Six tricks for a bad moment","e":"🧠","min":2},{"t":"You're not the only one","e":"🙋","min":1},{"t":"The 1-minute plan for a mistake","e":"⏱️","min":1},{"t":"When it has to be perfect","e":"💯","min":1},{"t":"Worrying about how you look","e":"🪞","min":1},{"t":"Be good enough on purpose","e":"🧪","min":1},{"t":"What the Church says","e":"⛪","min":1},{"t":"What makes it worse","e":"⚠️","min":1},{"t":"When to get help","e":"🚩","min":1},{"t":"Videos on mistakes and looks","e":"🎥","min":1}]}]},{"name":"Good days","chapters":[{"id":"daily","emoji":"🧘","num":"13","title":"5 minutes a day, on good days","short":"A few minutes a day","desc":"Practice on good days, so the tools are ready on the bad ones.","tile":"#6a49ad","lessons":[{"t":"Four steps in three minutes","e":"🧘","min":1},{"t":"Missing a day is fine","e":"☁️","min":1}]}]},{"name":"Taking the weight off","chapters":[{"id":"voice","emoji":"🗣️","num":"14","title":"\"I'm not good enough.\"","short":"\"I'm not good enough\"","desc":"For the voice that says you don't measure up, no matter what you do.","tile":"#7e3aa8","lessons":[{"t":"The voice is an old alarm","e":"🚨","min":1},{"t":"Hearing it is not obeying it","e":"🏷️","min":1},{"t":"Kind is not soft","e":"💪","min":1},{"t":"Don't fight it, don't feed it","e":"🚫","min":1},{"t":"Your worth is not a grade","e":"⚖️","min":1},{"t":"Videos on the inner critic","e":"🎥","min":1}]},{"id":"smart","emoji":"🎓","num":"15","title":"\"I'm not smart.\"","short":"\"I'm not smart\"","desc":"For feeling less smart than the people around you, or just not a \"smart person.\"","tile":"#2f7a45","lessons":[{"t":"It's the pond, not the fish","e":"🐟","min":1},{"t":"Hard study feels dumb, but it works","e":"🧩","min":1},{"t":"Your brain is still growing","e":"🌱","min":1},{"t":"Old you is the only fair comparison","e":"📓","min":1},{"t":"Smart people feel this too","e":"🎓","min":1},{"t":"Weak things can become strong","e":"⛪","min":1},{"t":"Videos on feeling smart enough","e":"🎥","min":1}]},{"id":"spiral","emoji":"🌀","num":"16","title":"When I spiral","short":"When I spiral","desc":"For when one bad thought snowballs, and an hour later you're still going.","tile":"#19707f","lessons":[{"t":"Your brain thinks it's helping","e":"🔁","min":1},{"t":"Catch it in the first minute","e":"🔎","min":1},{"t":"Talk to yourself like a coach","e":"🗣️","min":1},{"t":"Swap \"why\" for \"what now\"","e":"❓","min":1},{"t":"Give the worry an appointment","e":"📅","min":1},{"t":"When it's been going for an hour","e":"🚶","min":1},{"t":"Videos on spiraling","e":"🎥","min":1}]},{"id":"embar","emoji":"😳","num":"17","title":"Embarrassed around people","short":"Embarrassed around people","desc":"For getting embarrassed easily around people: blushing, saying something dumb, feeling exposed.","tile":"#8a6a12","lessons":[{"t":"Your nerves are quieter than they feel","e":"🫣","min":1},{"t":"Embarrassment is a good sign about you","e":"❤️","min":1},{"t":"Drop one hiding move","e":"🎒","min":1},{"t":"Laugh it off, then let it go","e":"😄","min":1},{"t":"Build it over weeks, not one day","e":"🏋️","min":1},{"t":"Videos on embarrassment","e":"🎥","min":1}]}]},{"name":"The research","chapters":[{"id":"science","emoji":"🔬","num":"Appendix","title":"How sure is all this?","short":"How sure is all this?","desc":"How sure each finding is, the thinking traps to watch for, and every word explained.","tile":"#46505e","lessons":[{"t":"How sure each finding is","e":"🔬","min":2},{"t":"Not starting and mornings","e":"⏳","min":1},{"t":"Feeling stupid and regret","e":"🧠","min":1},{"t":"Normal bad feelings and depression","e":"🌧️","min":1},{"t":"Speaking in class and work","e":"💼","min":1},{"t":"Thinking traps","e":"⚠️","min":1},{"t":"All eleven in one picture","e":"🗺️","min":2},{"t":"All the words","e":"","min":8}]}]}];</script>
 <script>/* Course mode for book.html. #shame = chapter page, #shame/2 = lesson 2 of that chapter.
    Splits each chapter into lessons (one per .part heading) without changing the book text. */
 (function(){
